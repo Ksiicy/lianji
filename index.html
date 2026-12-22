@@ -1,0 +1,1496 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1c2021"><meta name="application-name" content="练记"><meta name="referrer" content="no-referrer"><title>练记 · 训练手帐</title><link rel="manifest" href="./app.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><style>/* 1.7 • Botanical Athletic Journal — explicit high-contrast palette in light & dark */
+:root{
+ color-scheme:only light;
+ --paper:#f4f6f4;--surface:#ffffff;--ink:#12231e;--muted:#475d55;--line:#d8e2dc;
+ --soft:#ebf0ec;--accent:#0f614a;--hint:#e3f4ec;--gold:#72490b;--sand:#fff0cc;
+ --danger:#b4232c;--danger-bg:#fdecec;--contrast:#ffffff;--focus:#006c53;--lime:#d2fb79;
+ --shadow:0 2px 12px #0d261c0b,0 1px 2px #0d261c08;
+ --pad:clamp(14px,4vw,26px);font-size:16px
+}
+:root[data-theme=dark]{
+ color-scheme:dark;
+ --paper:#0e1412;--surface:#17211d;--ink:#f3f7f5;--muted:#b8cac2;--line:#32453d;
+ --soft:#21302a;--accent:#8de6be;--hint:#1b3a2f;--sand:#443719;--gold:#ffe097;
+ --danger:#ff9b9b;--danger-bg:#3b1e21;--contrast:#10261e;--focus:#cafa76;
+ --shadow:0 4px 16px #00000038,inset 0 1px 0 #ffffff0a
+}
+:root[data-large=yes]{font-size:19px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body,html{margin:0;background:var(--paper);color:var(--ink)}
+body{font:1rem/1.55 system-ui,-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;letter-spacing:.005em}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-height:44px;transition:transform .12s ease}
+button,summary{cursor:pointer;font-weight:600;touch-action:manipulation}
+button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;max-width:100%;margin-top:6px}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input[type=date]{text-align:left;min-height:46px}
+input[type=checkbox]{accent-color:var(--accent);width:22px;height:22px;margin:0;flex:none;min-height:22px;cursor:pointer}
+label{display:block}h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.32;letter-spacing:-.01em}h1{font-size:1.55rem}h2{font-size:1.3rem}h3{font-size:1.1rem}
+p{margin:10px 0}.muted,.sub,time,.peak,.setlabel,.logline,footer{color:var(--muted);font-size:.92rem}
+.shell{max-width:760px;margin:auto;padding:0 var(--pad) calc(104px + env(safe-area-inset-bottom))}
+
+/* Header & Navigation */
+header,.section-head,.tools,.btns,.month-controls,.exercise-main,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.section-head,footer{justify-content:space-between}
+header{min-height:74px;padding:12px 0 14px}
+header h1{display:flex;align-items:center;gap:10px;letter-spacing:.04em;font-size:1.45rem;font-weight:750}
+header h1 svg{box-shadow:0 3px 10px #10241c24;border-radius:10px}
+.tools{gap:6px}.tools button,#edit-template,#this-month{font-size:.9rem;padding:7px 14px;border-radius:999px;box-shadow:0 1px 2px #00000008}
+.tools [aria-pressed=true],.primary,.secondary,.pri{background:var(--ink);color:var(--surface);border-color:transparent}
+.primary,.pri{background:var(--accent);color:var(--contrast)}
+.danger,.delete-record{background:var(--danger-bg);color:var(--danger);border-color:transparent}
+.section-head{margin-bottom:14px}.page>.section-head{margin:6px 0 16px}
+
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px max(2vw,calc((100% - 720px)/2)) calc(8px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 24px #0e221a0d}
+@supports(backdrop-filter:blur(12px)){nav{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}}
+nav button{border:none;display:grid;justify-items:center;align-content:center;gap:3px;background:transparent;color:var(--muted);font-size:.84rem;padding:6px 0;border-radius:14px}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current]{background:var(--hint);color:var(--accent);font-weight:700}
+
+/* Hero Card */
+.hero{isolation:isolate;position:relative;border-radius:26px;overflow:hidden;padding:24px 22px 16px;background:radial-gradient(ellipse at 96% 18%,#365743 0%,#1a3128 45%,transparent 75%),linear-gradient(155deg,#142822 0%,#0f1c18 100%);color:#ffffff;box-shadow:0 14px 30px #0a1f1626,inset 0 1px 0 #ffffff1a}
+.disc{position:absolute;z-index:-1;right:-5%;width:48%;top:2px;max-width:220px;filter:drop-shadow(0 10px 18px #00000040)}
+.lab{display:inline-flex;align-items:center;gap:8px;color:#e3efe7;font-size:.88rem;font-weight:600;background:#ffffff14;padding:4px 11px;border-radius:999px;border:1px solid #ffffff1c}
+.lab i{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 8px var(--lime)}
+#hero-title{font-size:2.55rem;letter-spacing:-.03em;margin:10px 0 6px;line-height:1.15;font-weight:800}
+#hero-desc{color:#dbe8e0;font-size:.95rem;max-width:64%}
+#hero-desc span{display:inline-block;white-space:nowrap}
+#hero-desc span::before{content:' · ';color:var(--lime)}
+:root[data-large=yes] #hero-desc span{display:block}
+:root[data-large=yes] #hero-desc span::before{content:''}
+:root[data-large=yes] .disc{top:22px;width:43%}
+:root[data-large=yes] .month-day{padding-top:10px}
+:root[data-large=yes] .month-status{top:-1px;right:2px}
+@media(max-width:365px){#hero-desc span{display:block}#hero-desc span::before{content:''}}
+#start-btn{display:inline-flex;gap:10px;align-items:center;justify-content:center;background:var(--lime);color:#0f2414;border:0;margin:18px 0 20px;padding:10px 26px;font-weight:750;border-radius:14px;min-height:48px;box-shadow:0 6px 18px #d2fb7938}
+#start-btn::after{content:'→';font-size:1.1rem;line-height:1}
+#rotation,.program-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+#rotation{border-top:1px solid #ffffff24;padding-top:11px}
+.plate,.program-tab{padding:8px 0;border:0;border-radius:11px;font-size:.92rem}
+.plate{color:#d8e6dd;background:transparent}.plate.on{color:var(--lime);background:#ffffff1c;box-shadow:inset 0 0 0 1px #d2fb794d}
+
+/* Minimal Daily Habit Strip (Creatine + Water) */
+.habit-strip{display:grid;gap:8px;margin-top:14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.habit-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 2px}
+.habit-title{font-size:.86rem;font-weight:720;color:var(--ink)}
+.habit-date-tag{font-size:.8rem;font-weight:500;color:var(--muted)}
+.habit-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.habit-chip{flex:none;border-radius:999px;padding:6px 14px;font-size:.9rem;font-weight:680;background:var(--soft);color:var(--ink);border:1px solid transparent;min-height:44px;white-space:nowrap}
+.habit-chip[aria-pressed=true]{background:var(--accent);color:var(--contrast)}
+.habit-water{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:1;min-width:190px;flex-wrap:nowrap}
+.habit-water-label{font-size:.88rem;color:var(--muted);white-space:nowrap}
+.habit-water-label strong{color:var(--ink);font-weight:720;margin-left:2px}
+.habit-strip.water-done .habit-water-label strong{color:var(--accent)}
+.habit-water-btns{display:flex;gap:5px;flex:none}
+.habit-water-btns button{min-height:44px;padding:6px 11px;border-radius:12px;font-size:.88rem;font-weight:700;border-color:transparent}
+#water-minus{width:44px;padding:0;background:var(--soft);color:var(--ink);font-size:1.15rem}
+.habit-water-btns button:disabled{background:var(--soft);color:var(--muted);cursor:default}
+#water-plus{background:var(--hint);color:var(--accent)}
+.habit-dots{display:flex;gap:3px;position:absolute;bottom:3px;left:50%;transform:translateX(-50%)}
+.habit-dots i,.habit-legend i{display:inline-block;width:5px;height:5px;border-radius:50%;flex:none}
+.dot-c{background:#e0a800}
+.dot-w{background:#2d82d9}
+.is-trained .dot-c{background:var(--lime)}
+.is-trained .dot-w{background:#93d0ff}
+:root[data-theme=dark] .dot-c{background:#ffd257}
+:root[data-theme=dark] .dot-w{background:#7cbdff}
+.habit-legend{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin-top:8px;font-size:.82rem;color:var(--muted)}
+.habit-legend span{display:inline-flex;align-items:center;gap:5px}
+.habit-legend i{width:7px;height:7px}
+.schedule-habit{margin:10px 0 0;padding:8px 12px;border-radius:12px;background:var(--hint);color:var(--accent);font-size:.9rem;font-weight:600}
+.schedule-habit:empty{display:none}
+
+/* Calendar & Monthly Stats */
+#week-section{margin-top:20px}
+.month-controls{gap:6px;margin-bottom:10px}
+#month-caption{font-size:1.08rem;font-weight:700;margin-inline:4px}
+#prev-month,#next-month{font:24px/1 sans-serif;width:44px;padding:0;border-radius:12px}
+#this-month{margin-left:auto}
+.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1.1vw,8px);text-align:center}
+.month-grid>span{color:var(--muted);padding:4px 0 8px;font-size:.88rem;font-weight:600}
+.month-day{display:grid;justify-items:center;align-content:center;padding:5px 0 10px;position:relative;min-height:60px;border:1px solid var(--line);background:var(--surface);border-radius:14px;line-height:1.32;box-shadow:0 1px 2px #00000006}
+.month-day strong{font-size:1.02rem;font-weight:700}.month-day small{font-weight:500;font-size:.8rem}
+.day-rest{color:var(--muted);background:transparent;border:1px dashed var(--line);box-shadow:none}
+.day-cardio{background:var(--sand);color:var(--gold);border-color:transparent}
+.is-unlogged{background:var(--soft);color:var(--muted);border-color:transparent;box-shadow:none}
+.is-trained{background-color:#136049;background-image:linear-gradient(160deg,#166b51,#0f5540);color:#ffffff;border-color:transparent;box-shadow:0 3px 10px #0f55402e}
+.month-status{position:absolute;right:4px;top:2px;font-size:11px;font-weight:700}
+.month-day.is-edited::before{content:'';position:absolute;left:5px;top:5px;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.65}
+.month-day.is-today{box-shadow:inset 0 0 0 2px var(--focus)}
+.is-today.is-trained{box-shadow:inset 0 0 0 2px var(--lime),0 3px 10px #0f554035}
+#stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px;padding:18px 8px;border-radius:20px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);text-align:center;font-size:.88rem;color:var(--muted)}
+#stats div+div{border-left:1px solid var(--line)}
+#stats b{display:block;font-size:1.48rem;font-weight:780;color:var(--ink);margin-bottom:2px;letter-spacing:-.02em}
+
+/* Shared Cards & Forms */
+.panel,.exercise{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.btns{margin-top:16px}.fields,.extras,.history-list,.atlas-grid,.exercise-list{display:grid;gap:14px;margin:14px 0}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;padding:10px 0;min-height:44px;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg);margin:-4px 4px 0 0;flex:none;color:var(--muted);transition:transform .16s ease}
+details[open]>summary::after{transform:rotate(225deg);margin-top:4px;color:var(--accent)}
+
+/* Session Page */
+.progress-track{height:6px;background:var(--soft);border-radius:999px;overflow:hidden;margin:-6px 0 16px}
+.progress-track i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .25s ease}
+.session-panel{padding:0;background:transparent;border:0;box-shadow:none}
+#count{color:var(--accent);font-weight:700;font-size:.92rem;background:var(--hint);padding:4px 11px;border-radius:999px}
+.program-tabs{padding:4px;background:var(--soft);border:1px solid var(--line);border-radius:16px}
+.program-tab{background:transparent;color:var(--muted);font-weight:600}
+.program-tab[aria-pressed=true]{background:var(--surface);color:var(--accent);font-weight:750;box-shadow:0 2px 6px #071c1414}
+.session-meta{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:12px;box-shadow:var(--shadow)}
+.session-meta h3{font-size:1rem;color:var(--ink);margin-bottom:2px}
+.session-meta .fields{margin:10px 0 0;gap:10px}
+.session-meta .fields label{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;font-size:.94rem;color:var(--muted);font-weight:600}
+#session-date{max-width:68%;width:auto;margin:0;color:var(--ink)}
+
+/* Tier Headers & Exercise Cards */
+.tier-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;padding:6px 4px 0}
+.tier-head span{font-weight:750;font-size:.96rem;letter-spacing:.01em}
+.tier-head-core span{color:var(--accent)}
+.tier-head-bonus span{color:var(--muted)}
+.tier-head small{font-size:.85rem;color:var(--muted)}
+.exercise{padding:15px 16px 10px;position:relative;transition:border-color .16s ease,background-color .16s ease}
+.exercise.tier-warm{padding:13px 15px 8px;border-style:dashed;box-shadow:none}
+.exercise.tier-core{border-left:4px solid var(--accent)}
+.exercise.tier-bonus{border-style:solid;box-shadow:none}
+.exercise.is-done{border-color:var(--accent)}
+.warm-cue{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.9rem;color:var(--muted)}
+.tier-pill{display:inline-flex;align-items:center;font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:999px;flex:none}
+.tier-pill.warm{background:var(--soft);color:var(--muted)}
+.tier-pill.core{background:var(--hint);color:var(--accent)}
+.tier-pill.bonus{background:var(--sand);color:var(--gold)}
+
+.exercise-main{flex-wrap:nowrap;gap:10px}
+.exercise-main label,.move{flex:1;font-weight:720;font-size:1.08rem}
+.exercise-main .move{margin:0;padding:6px 28px 6px 10px;border:none;width:auto;border-radius:10px}
+.target{font-size:.88rem;flex:none;color:var(--muted);font-weight:650;background:var(--soft);padding:3px 9px;border-radius:8px}
+.last,.tip{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;font-size:.93rem;line-height:1.55;align-items:baseline}
+.last{color:var(--muted);margin:10px 0 6px}
+.last b{font-weight:700;font-size:.82rem;background:var(--soft);color:var(--muted);padding:2px 7px;border-radius:6px;white-space:nowrap}
+.tip{background:var(--hint);color:var(--accent);padding:10px 12px;border-radius:12px;margin:8px 0;border-left:3px solid var(--accent)}
+.tip b{font-weight:750;white-space:nowrap}
+.exercise-tools{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:4px}
+.exercise-tools details[open]{width:100%;margin-bottom:6px}
+.exercise-tools summary{color:var(--accent);font-size:.93rem}
+.exercise-tools summary::after{width:6px;height:6px;color:currentColor}
+.setrow{display:grid;grid-template-columns:minmax(76px,1.08fr) 1fr 1fr 36px;gap:6px;align-items:center;margin:8px 0}
+.setrow input,.setrow select,.setrow button{margin:0!important;padding:7px 4px}
+.setrow input{text-align:center;font-weight:600}
+.setrow button{font-size:1.3rem;background:transparent;border:none;color:var(--muted)}
+.set-actions{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 8px}
+.set-actions button,.edit-record,.edit-add-row button{border-color:transparent;color:var(--accent);background:var(--hint);font-size:.92rem;padding:8px 14px}
+.note-panel{padding:14px 16px;margin-top:4px}
+.note-panel label{font-weight:650;font-size:.94rem;color:var(--muted)}
+#finish-btn{margin-top:14px;width:100%;min-height:54px;font-size:1.05rem;font-weight:750;border-radius:16px;box-shadow:0 6px 18px #0f614a29}
+
+/* Select & Input Surface Polish */
+.exercise-main .move,select,.setrow select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 49%,var(--muted) 50% 67%,transparent 68%),linear-gradient(135deg,transparent 32%,var(--muted) 33% 50%,transparent 51%);background-position:calc(100% - 16px) 52%,calc(100% - 11px) 52%;background-size:5px 6px;background-repeat:no-repeat;padding-right:30px}
+.setrow select{padding:8px 21px 8px 6px;background-position:calc(100% - 12px) 52%,calc(100% - 7px) 52%;font-size:.93rem}
+select,.exercise-main .move,.setrow input,.setrow select,.exercise-tools input:not([type=checkbox]),textarea,.edit-lift input:not([type=checkbox]){background-color:var(--soft);border-color:transparent}
+
+/* Pose Guides */
+.guide-figure{margin:10px 0 4px}
+.guide-figure figcaption{font-weight:700;margin:0 0 8px;color:var(--ink)}
+.guide-stage{display:flex;gap:4px;align-items:flex-end;background:#eef4f2;border:1px solid #d5e2dd;border-radius:14px;padding:8px 6px 10px}
+.guide-frame{flex:1;min-width:0;text-align:center}
+.guide-frame svg{display:block;width:100%;max-height:205px}
+.guide-label{font-size:.86rem;color:#2c3d37}
+.guide-arrow{color:#6a7b75;align-self:center;font-weight:700}
+figure p{line-height:1.68;margin:8px 0 0;color:var(--ink)}
+figure p b{color:var(--accent);margin-right:4px}
+
+/* Extras & Weekly Weight */
+.weight-title,.weight-range,.weight-summary,.waist-switch{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.weight-range{margin:10px 0 14px;font-weight:650}
+.weight-range button{width:44px;font:24px/1 sans-serif;padding:0}
+.weight-range button:disabled{background:var(--soft);color:var(--muted);cursor:default}
+.weight-summary{flex-wrap:wrap;justify-content:flex-start;align-items:baseline;gap:4px 14px}
+#weight-avg{font-size:2rem;font-weight:800;line-height:1.2;letter-spacing:-.035em}
+#weight-days{font-size:.88rem;color:var(--accent);font-weight:700;background:var(--hint);padding:2px 9px;border-radius:999px}
+#weight-compare{margin:8px 0 14px;font-weight:500}
+#weight-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+#weight-strip span{color:var(--muted);font-size:.84rem;padding:8px 0;border-radius:12px;background:var(--soft)}
+#weight-strip b{display:block;color:var(--ink);font-size:clamp(12px,3.3vw,15px);margin-top:2px}
+#weight-strip .has-weight,#waist-preview,#edit-waist-preview{background:var(--hint);color:var(--accent)}
+.weight-panel p{margin-bottom:0}
+.waist-switch{justify-content:flex-start;min-height:44px;cursor:pointer;font-weight:600}
+#waist-preview,#edit-waist-preview{border-radius:12px;padding:9px 12px;font-size:.92rem;font-weight:600}
+#rotation-info:empty,#waist-preview:empty,#edit-waist-preview:empty,#schedule-hint:empty,#edit-hint:empty,#weight-compare:empty{display:none}
+#rotation-info,.group-summary{color:var(--accent);font-size:.92rem;font-weight:600}
+.group-summary:not(:empty){margin-top:8px}
+.effort{margin:8px 0 12px;font-size:.93rem;font-weight:600;color:var(--muted)}
+.effort select{font-size:.98rem;color:var(--ink)}
+.trends{margin-top:8px;border-top:1px solid var(--line)}
+.trends summary{font-size:.93rem;color:var(--accent)}
+.trend-row{padding:10px 0;font-size:.91rem}
+.trend-row>div:first-child{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px}
+.track{height:6px;margin:6px 0;background:var(--soft);border-radius:999px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.trend-row span{color:var(--muted)}
+
+/* History Journal */
+#history-filter{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--soft);padding:4px;border:1px solid var(--line);border-radius:16px}
+#history-filter button{padding:7px 0;background:transparent;border:0;color:var(--muted);font-size:.94rem;border-radius:12px}
+#history-filter [aria-pressed=true]{background:var(--surface);box-shadow:0 2px 6px #071c1415;color:var(--accent);font-weight:750}
+.history-list{gap:22px;margin:20px 0}
+.journal-month h3{font-size:.95rem;font-weight:700;color:var(--muted);margin:0 0 9px 4px;letter-spacing:.02em}
+.journal-rows,.journal-empty{background:var(--surface);border-radius:20px;border:1px solid var(--line);overflow:hidden;box-shadow:var(--shadow)}
+.journal-empty{padding:32px;text-align:center;color:var(--muted)}
+.entry+.entry{border-top:1px solid var(--line)}
+.entry>summary{display:grid;grid-template-columns:36px 38px minmax(0,1fr) 12px;gap:12px;min-height:74px;padding:12px 16px}
+.entry>summary:focus-visible{outline-offset:-3px}
+.entry[open]>summary{background:var(--hint)}
+.entry time{display:grid;text-align:center;gap:3px;font-size:.8rem;font-weight:500;line-height:1.15}
+.entry time b{color:var(--ink);font-size:1.28rem;font-weight:720}
+.kind-icon{display:grid;place-items:center;background:var(--hint);color:var(--accent);width:38px;height:38px;border-radius:12px}
+.kind-icon.cardio{background:var(--sand);color:var(--gold)}
+.kind-icon.body{background:#e9eefc;color:#314d94}
+:root[data-theme=dark] .kind-icon.body{background:#243452;color:#bdd3ff}
+.entry[open] .kind-icon{background:var(--surface);color:var(--accent)}
+.kind-icon svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.entry-label,.move-line,.rep-group{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
+.entry-label strong,.move-line b{font-weight:680;font-size:1.02rem}
+.entry-label span{font-weight:500;color:var(--muted);font-size:.93rem}
+.entry-body{padding:0 16px}
+.entry-body ul{list-style:none;margin:0;padding:0}
+.entry-body li{padding:13px 0}
+.entry-body li+li{border-top:1px solid var(--line)}
+.memo,.journal-note{font-size:.94rem;color:var(--muted);white-space:pre-wrap;line-height:1.65}
+.memo{margin:4px 0 0}
+.journal-note{background:var(--soft);border-radius:12px;margin:0 0 14px;padding:10px 13px;color:var(--ink)}
+.journal-check{color:var(--accent);line-height:1;font-weight:700}
+.effort-tag,.rep-group em{border-radius:8px;background:var(--soft);color:var(--muted);padding:2px 7px;font-size:.82rem;font-style:normal;font-weight:600}
+.rep-group{margin-top:6px;align-items:baseline}
+.rep-group em{margin-right:6px}
+.rep-group strong{font-weight:650;color:var(--accent)}
+.rep-group small{font-weight:500;font-size:.88rem}
+.entry-actions{display:flex;align-items:center;gap:8px;padding:12px 0 14px;border-top:1px solid var(--line)}
+.entry-actions .edit-record{flex:1}
+.entry-actions .delete-record{padding:8px 16px;font-size:.92rem}
+.backup,.atlas-grid>.panel,.extras>.panel{padding:6px 16px}
+.backup[open],.atlas-grid>.panel[open],.extras>.panel[open]{padding-bottom:16px}
+.backup button{margin:6px 4px 0 0}
+
+/* Dialogs (Schedule & Record Editor) */
+dialog.panel{background:var(--surface);color:var(--ink);width:min(460px,94vw);max-height:88vh;padding:18px;border-radius:24px;box-shadow:0 20px 50px #06140e44}
+dialog::backdrop{background:#07140fa6}
+#schedule-fields label{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px}
+#edit-dialog{width:min(520px,95vw);padding:0;overflow:hidden}
+#edit-dialog[open]{display:flex;flex-direction:column}
+.edit-form{display:flex;flex-direction:column;max-height:88vh;min-height:0}
+.edit-header{padding:16px 18px 12px;margin:0;border-bottom:1px solid var(--line);flex:none}
+.edit-scroll{padding:4px 18px 12px;overflow-y:auto;flex:1;min-height:0}
+.edit-footer{padding:12px 18px 16px;margin:0;border-top:1px solid var(--line);background:var(--surface);flex:none;justify-content:space-between}
+.edit-footer .pri{flex:1}
+.edit-hint{margin:0;padding:8px 18px;background:var(--danger-bg);color:var(--danger);font-size:.9rem;font-weight:600;flex:none}
+.edit-items{display:grid;gap:10px}
+.edit-lift{border:1px solid var(--line);border-radius:16px;padding:0 12px;background:var(--surface)}
+.edit-lift[open]{padding-bottom:12px}
+.edit-lift>summary{padding:8px 0;min-height:46px}
+.edit-lift-title{font-weight:700;font-size:.98rem;flex:1}
+.edit-lift-stat{font-size:.84rem;color:var(--accent);background:var(--hint);padding:2px 8px;border-radius:999px;font-weight:650}
+.edit-lift-stat.is-empty{color:var(--muted);background:var(--soft);font-weight:500}
+.edit-lift-body{display:grid;gap:8px;padding-top:4px;border-top:1px solid var(--line)}
+.edit-check{display:flex;align-items:center;gap:8px;min-height:40px;font-weight:600;cursor:pointer}
+.edit-memo-label{font-size:.9rem;color:var(--muted);font-weight:600}
+.edit-add-row{display:flex;gap:8px;align-items:center}
+.edit-add-row select{margin:0;flex:1}
+.edit-add-row button{flex:none;white-space:nowrap}
+
+/* Footer & Toast */
+footer{margin-top:22px;padding-bottom:4px}
+#notice{position:fixed;bottom:calc(88px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:92%;background:var(--ink);color:var(--surface);border-radius:14px;padding:12px 18px;z-index:7;pointer-events:none;box-shadow:0 8px 24px #00000030;font-weight:600}
+#notice:empty{display:none}
+
+/* Responsive & Accessibility */
+@media(max-width:370px){
+ .hero,.exercise{padding:14px 12px}.disc{width:43%;right:-7%;top:16px}
+ .month-day{border-radius:10px}.month-status{font-size:10px;right:2px}
+ #month-caption{font-size:1rem;margin:0}.target{flex-shrink:1}
+ .exercise-main{flex-wrap:wrap}.exercise-main label,.exercise-main .move{min-width:54%}
+ .tools button{padding-inline:10px}
+ .weight-panel{padding:12px}.weight-range{gap:3px;font-size:.9rem}
+ .entry>summary{grid-template-columns:32px 32px 1fr 10px;padding:10px;gap:8px}
+ .entry-body{padding:0 12px}.kind-icon{width:32px;height:32px}
+ .setrow{grid-template-columns:72px 1fr 1fr 32px}
+ .setrow input{padding:7px 2px}
+ .edit-add-row{flex-wrap:wrap}
+}
+@media(min-width:500px){.disc{right:3%}.hero{padding:28px 30px 18px}.month-day{min-height:72px}}
+@media(prefers-reduced-motion:no-preference){.page:not([hidden]){animation:enter .18s ease-out}@keyframes enter{from{opacity:.72;transform:translateY(4px)}}}
+:root[data-large=yes] .exercise-main{flex-wrap:wrap}
+:root[data-large=yes] .exercise-main .move{min-width:60%}
+:root[data-large=yes] .entry-label{flex-direction:column;align-items:flex-start}
+</style></head><body><div class="shell">
+  <header>
+    <h1><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#172723"/><path d="M5 22L12 10H16L9 22ZM12 22L19 10H23L16 22ZM19 22L24 14H28L23 22Z" fill="#d1fc6d"/></svg>练记</h1>
+    <div class="tools"><button id="size" aria-pressed="false">大字</button><button id="theme" aria-pressed="false">深色</button></div>
+  </header>
+  <nav aria-label="页面导航">
+    <button data-page="today" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4m10-4v4M3 10h18M8 15h3"/></svg>日程</button>
+    <button data-page="session"><svg viewBox="0 0 24 24"><path d="M2 10v4m3-8v12m3-10v8m0-4h8m0-4v8m3-10v12m3-8v4"/></svg>力量</button>
+    <button data-page="extras"><svg viewBox="0 0 24 24"><path d="M2 13h5l3-10 4 18 3-11 2 3h3"/></svg>有氧</button>
+    <button data-page="atlas"><svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></svg>图鉴</button>
+    <button data-page="history"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7m7-11v5l4 2"/></svg>历史</button>
+  </nav>
+  <main>
+    <section id="today" class="page" aria-label="训练日程">
+      <div class="hero">
+        <svg class="disc" viewBox="0 0 220 240" aria-hidden="true">
+          <defs>
+            <linearGradient id="steel" x2=".1" y2="1"><stop stop-color="#87988d"/><stop offset=".24" stop-color="#273932"/><stop offset=".65" stop-color="#09110e"/><stop offset="1" stop-color="#5f7167"/></linearGradient>
+            <linearGradient id="rim" x1=".1" y1=".1" x2=".6" y2=".9"><stop stop-color="#ecffad"/><stop offset=".48" stop-color="#a1d745"/><stop offset="1" stop-color="#58851b"/></linearGradient>
+            <radialGradient id="face" cx=".25" cy=".15" r=".9"><stop stop-color="#51665b"/><stop offset="1" stop-color="#0c1714"/></radialGradient>
+          </defs>
+          <g transform="translate(120 120) rotate(29)">
+            <g fill="url(#steel)" stroke="#73867a"><ellipse cx="50" rx="66" ry="106"/><ellipse cx="32" rx="66" ry="106"/><ellipse cx="14" rx="66" ry="106"/></g>
+            <ellipse cx="-2" rx="66" ry="106" fill="url(#rim)"/>
+            <g transform="translate(-12 0) scale(.63 1)">
+              <circle r="106" fill="url(#face)" stroke="#b7dc70" stroke-width="2"/>
+              <circle r="96" stroke="url(#rim)" stroke-width="9" fill="none"/>
+              <circle r="77" fill="url(#steel)" stroke="#75847b" stroke-width="2"/>
+              <circle r="71" fill="url(#face)"/>
+              <circle r="57" fill="none" stroke="#abc198" stroke-width="9" stroke-dasharray="2 8" opacity=".55"/>
+              <circle r="37" fill="url(#steel)" stroke="#a3b09e" stroke-width="2"/>
+              <circle r="25" fill="#07110f" stroke="url(#rim)" stroke-width="5"/>
+            </g>
+          </g>
+        </svg>
+        <div class="lab"><i></i>下一次力量训练</div>
+        <h2 id="hero-title"></h2><div id="hero-desc"></div>
+        <button id="start-btn">开始训练</button>
+        <div id="rotation" aria-label="选择力量训练"></div>
+      </div>
+      <div id="habit-strip" class="habit-strip" role="group" aria-label="今日打卡">
+        <div class="habit-head">
+          <span class="habit-title">今日打卡</span>
+          <span id="habit-date-tag" class="habit-date-tag"></span>
+        </div>
+        <div class="habit-row">
+          <button type="button" id="habit-creatine" class="habit-chip" aria-pressed="false">肌酸</button>
+          <div class="habit-water">
+            <span class="habit-water-label">饮水 <strong id="water-readout" aria-live="polite">0.0 / 3.1 L</strong></span>
+            <div class="habit-water-btns">
+              <button type="button" id="water-minus" aria-label="减少 500 毫升">−</button>
+              <button type="button" id="water-plus" aria-label="增加 500 毫升">+500</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section id="week-section">
+        <div class="section-head"><h2>训练月历</h2><button id="edit-template">每周排班</button></div>
+        <div class="month-controls"><button id="prev-month" aria-label="上个月">‹</button><strong id="month-caption" aria-live="polite"></strong><button id="next-month" aria-label="下个月">›</button><button id="this-month">本月</button></div>
+        <div class="month-grid" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+        <div id="month-days" class="month-grid" role="group" aria-labelledby="month-caption"></div>
+        <div class="habit-legend" aria-hidden="true"><span><i class="dot-c"></i>肌酸</span><span><i class="dot-w"></i>饮水达标</span></div>
+        <div id="stats"></div>
+
+        <dialog id="schedule-dialog" class="panel" aria-labelledby="schedule-heading">
+          <form method="dialog">
+            <div class="section-head"><h2 id="schedule-heading"></h2><button value="cancel">关闭</button></div>
+            <div id="schedule-fields"></div>
+            <p id="schedule-habit" class="schedule-habit"></p>
+            <div class="btns"><button type="button" class="pri" id="save-schedule">保存</button><button type="button" id="swap-days">与明天对调</button><button type="button" id="reset-day">恢复当天默认</button></div>
+            <p class="sub week-note" id="schedule-hint"></p>
+          </form>
+        </dialog>
+      </section>
+    </section>
+    <section id="session" class="page" hidden>
+      <div class="section-head"><h2>力量训练</h2><span class="muted" id="count"></span></div>
+      <div class="progress-track" aria-hidden="true"><i id="session-progress"></i></div>
+      <div class="panel session-panel">
+        <div id="programs" class="program-tabs" aria-label="选择训练"></div>
+        <div class="session-meta">
+          <h3 id="session-title">训练清单</h3>
+          <div class="fields"><label>训练日期<input type="date" id="session-date" required></label><button type="button" id="use-today" hidden>恢复为今天</button></div>
+          <p id="rotation-info" class="muted" aria-live="polite"></p>
+        </div>
+        <div id="exercises" class="exercise-list"></div>
+        <div class="panel note-panel"><label>训练备注<textarea id="session-note" rows="2" placeholder="记录今天的状态、肩部感受或睡眠" maxlength="1500"></textarea></label></div>
+        <button id="finish-btn" class="primary">保存训练</button>
+      </div>
+    </section>
+    <section class="page" id="extras" hidden>
+      <div class="section-head"><h2>有氧与体测</h2></div>
+      <section class="panel weight-panel">
+        <div class="weight-title"><h3>体重周均</h3><button id="weight-home" hidden>本周</button></div>
+        <div class="weight-range"><button id="weight-back" aria-label="前一周">‹</button><span id="weight-week"></span><button id="weight-forward" aria-label="后一周">›</button></div>
+        <div aria-live="polite"><div class="weight-summary"><strong id="weight-avg"></strong><span id="weight-days"></span></div><div id="weight-compare" class="muted"></div></div>
+        <div id="weight-strip"></div>
+      </section>
+      <div class="extras">
+        <details class="panel"><summary>有氧训练</summary><form id="cardio-form" class="fields"><label>日期<input name="date" type="date" required></label><label>运动<select name="sport"><option>爬坡快走</option><option>户外走路</option><option>跑步</option><option>骑行</option><option>游泳</option><option>其他有氧</option></select></label><label>时长（分钟）<input name="minutes" type="number" step="1" min="1" max="1440" required></label><button class="secondary">保存有氧</button></form></details>
+        <details open class="panel"><summary>体重与腰围</summary><form id="body-form" class="fields"><label>日期<input name="date" type="date" required></label><label>体重（kg）<input name="weight" inputmode="decimal" type="number" min="1" max="650" step=".1"></label><label class="waist-switch"><input type="checkbox" id="tape-reading">卷尺读数 − 5 cm</label><label><span id="waist-label">净腰围（cm）</span><input name="waist" aria-describedby="waist-preview" inputmode="decimal" type="number" min="1" max="350" step=".1"></label><output id="waist-preview" aria-live="polite"></output><button class="secondary">保存测量</button></form></details>
+      </div>
+    </section>
+    <section id="atlas" class="page band" hidden><div class="section-head"><h2>动作图鉴</h2></div><input id="search" aria-label="搜索动作" type="search" placeholder="搜索动作"><div class="atlas-grid" id="atlas-list"></div></section>
+    <section id="history" class="page band" hidden>
+      <div class="section-head"><h2>历史记录</h2><span id="history-total" class="muted"></span></div>
+      <div id="history-filter" role="group" aria-label="筛选历史"><button data-kind="all" aria-pressed="true">全部</button><button data-kind="strength" aria-pressed="false">力量</button><button data-kind="cardio" aria-pressed="false">有氧</button><button data-kind="body" aria-pressed="false">体测</button></div>
+      <div id="history-list" class="history-list"></div>
+      <details class="panel backup"><summary>数据备份</summary><button id="export-btn" class="secondary">导出备份</button> <button id="import-btn" class="secondary">恢复备份</button><input id="import-file" type="file" accept=".json,application/json" hidden></details>
+      <dialog id="edit-dialog" class="panel" aria-labelledby="edit-heading">
+        <form method="dialog" class="edit-form">
+          <div class="section-head edit-header"><h2 id="edit-heading">编辑记录</h2><button value="cancel">关闭</button></div>
+          <div id="edit-fields" class="edit-scroll"></div>
+          <p class="edit-hint" id="edit-hint" role="alert"></p>
+          <div class="btns edit-footer"><button type="button" class="pri" id="save-edit">保存修改</button><button type="button" class="danger" id="delete-edit">删除记录</button></div>
+        </form>
+      </dialog>
+    </section>
+  </main>
+  <p id="notice" role="status" aria-live="polite"></p>
+  <footer class="band"><span>练记 1.9</span><span id="offline-status"></span> <button id="android-update" hidden>检查内容更新</button></footer>
+</div>
+<script>// All coordinates describe a single phase in its own 144 × 128 drawing space.
+const poseGuide = (() => {
+  const ink = '#263442', skin = '#d2a180', joint = '#d66338', metal = '#747e87';
+  const stroke = (points, color, width) => '<polyline points="'+points+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"/>';
+  const dot = (p,r,c) => '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+c+'"/>';
+  const line = (a,b,c,w) => stroke([a,b].join(' '),c,w);
+  const shift = (p,x,y) => [p[0]+x,p[1]+y];
+  const point = s => s.split(',').map(Number);
+  const bar = (p) => dot(p,7,metal) + dot(p,3,'#bac3c8') + dot(p,1.5,ink);
+  const db = (p) => line(shift(p,-5,1),shift(p,5,-1),metal,2)+line(shift(p,-6,-2),shift(p,-5,5),ink,4)+line(shift(p,5,-5),shift(p,6,2),ink,4);
+  const ground = stroke('8,120 136,120','#cdd3d4',1);
+  const bench = stroke('14,83 86,83',metal,6)+stroke('21,88 21,117',metal,3)+stroke('79,88 79,117',metal,3);
+  const chair = stroke('36,43 41,83 79,83',metal,5)+stroke('50,85 49,118 86,118',metal,3);
+  const high = stroke('125,115 125,9 112,9',metal,3)+dot([111,10],4,metal);
+  const overhead = stroke('39,12 103,12',metal,4);
+  function body(spec, options) {
+    const [h,s,p,k,a,e,w] = spec.split(' ').map(point);
+    const {equip='',front=false,leg2='',feet='',mark='w',back=''}=options;
+    const foot = feet ? point(feet) : shift(a,8,1);
+    const mirror = pt => [2*s[0]-pt[0],pt[1]];
+    const nearS = front ? shift(s,7,0) : s;
+    const nearP = front ? shift(p,4,0) : p;
+    let draw = ground + back;
+    if (equip==='cableHi') draw += high + line([111,11],w,'#849199',1.5);
+    if (equip==='cableMid') draw += stroke('126,22 126,118',metal,3)+line([126,63],w,'#849199',1.5);
+    if (equip==='face') draw += stroke('126,12 126,118',metal,3)+line([126,36],w,'#849199',1.5);
+    if (equip==='pulldown') draw += stroke('116,118 116,6 72,6',metal,3)+line([72,6],[72,w[1]],metal,1.5)+line(mirror(w),w,metal,3);
+    if (equip==='band') draw += line(mirror(w),w,'#be7e1e',2.5);
+    const segment=(a,b,u,v,c)=>{
+      const length=Math.hypot(b[0]-a[0],b[1]-a[1]), angle=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
+      return `<g transform="translate(${a.join(' ')}) rotate(${angle})"><path fill="${c}" d="M0 -${u} Q${length*.34} -${u*1.28} ${length} -${v} A${v} ${v} 0 0 1 ${length} ${v} Q${length*.45} ${u*1.22} 0 ${u} A${u} ${u} 0 0 1 0 -${u}"/><path fill="white" opacity=".13" d="M0 -${u} Q${length*.34} -${u*1.28} ${length} -${v} Q${length*.34} 0 0 -${u}"/></g>`;
+    };
+    const mix=(a,b,f)=>a.map((v,i)=>v+(b[i]-v)*f);
+    const leg=(hip,knee,ankle,toe,far=false)=>segment(knee,ankle,3.6,2.15,far?'#9e6954':skin)+segment(hip,knee,6,3.65,far?'#364564':ink)+segment(hip,mix(hip,knee,.64),6.8,5.3,far?'#47536d':'#303f5a')+segment(ankle,toe,3,2.4,ink)+line(shift(ankle,0,2),shift(toe,0,2),'#a4b6bd',1.2);
+    const arm=(shoulder,elbow,hand)=>segment(shoulder,elbow,3.9,2.65,skin)+segment(elbow,hand,3.1,1.8,skin)+dot(hand,2.7,skin)+segment(shoulder,mix(shoulder,elbow,.32),4.7,4.05,'#206e79');
+    if(front)draw+=leg(mirror(nearP),mirror(k),mirror(a),mirror(foot),true);
+    else if(leg2)draw+=leg(p,...leg2.split(' ').map(point),true);
+    else draw+=leg(p,shift(k,-3,0),shift(a,-4,0),shift(foot,-4,0),true);
+    draw+=leg(nearP,k,a,foot)+line(s,h,skin,5.6)+segment(s,p,front?10:7.3,front?8:6,'#21828a');
+    const angle=Math.atan2(h[0]-s[0],s[1]-h[1])*180/Math.PI;
+    draw+=`<g transform="translate(${h.join(' ')}) rotate(${angle})"><ellipse rx="5.6" ry="7" fill="${skin}"/>${front?'':'<path fill="'+skin+'" d="M4 -2L7 2H5L4 5Z"/>'}<path fill="${ink}" d="M-5 4Q-10 -10 1 -8Q9 -7 5 -3L0 -4L-2 1Z"/></g>`;
+    if(front)draw+=arm(mirror(nearS),mirror(e),mirror(w));
+    draw+=arm(nearS,e,w);
+    const at={w,e,k,a,p,s}[mark]; if(at)draw+=`<circle cx="${at[0]}" cy="${at[1]}" r="5" stroke="#ef873f" fill="none" stroke-width="1.2"/>`+dot(at,2.1,'#ffb05c');
+
+    if(equip==='db') draw+=db(w)+(front?db(mirror(w)):'');
+    if(equip==='bar') draw+=bar(w);
+    if(equip==='rack') draw+=bar(s);
+    if(equip==='roller') draw+=dot(shift(a,0,-3),5.5,metal)+dot(shift(a,0,-3),2,'#cdd3d4');
+    if(equip==='wheel') draw+=dot(w,7,ink)+dot(w,3,'#a7b0b3');
+    return draw;
+  }
+  const guides = new Map();
+  function entry(name,title,labels,cues,phaseA,phaseB,base={},otherA={},otherB={}) {
+    guides.set(name,{title,labels:labels.split('|'),cues,svg:[body(phaseA,{...base,...otherA}),body(phaseB,{...base,...otherB})]});
+  }
+  const stand='66,23 64,36 62,68 65,92 62,116 ';
+  const faceStand='72,24 72,36 72,67 81,91 83,116 ';
+  const seat='48,37 48,50 49,77 76,79 79,115 ';
+  const faceSeat='72,42 72,54 72,78 91,85 93,115 ';
+  const flat='28,73 40,71 71,74 91,84 96,115 ';
+  const incline='32,44 41,52 67,76 90,82 96,115 ';
+  const squatA=stand+'63,52 78,46';
+  const squatB='72,51 68,62 48,85 76,88 62,116 68,78 82,70';
+  const squatCue='脚跟、大脚趾根和小脚趾根踩稳。髋膝一起弯曲，膝盖顺脚尖方向移动；回程用整个脚掌推地。';
+  entry('热身','热身示例 · 徒手深蹲','站稳|屈髋屈膝',squatCue,squatA,squatB,{mark:'k'});
+  entry('杠铃深蹲','杠铃背蹲 · 侧面','站稳|下蹲',squatCue+' 杠铃放在上背肌肉上，在深蹲架内先调好保护杆。',stand+'57,49 64,36','72,51 68,62 48,85 76,88 62,116 58,73 67,60',{equip:'rack',mark:'k'});
+  entry('肩部热身','热身示例 · 弹力带拉开','肩前持带|向两侧打开','手臂抬到胸前，肘微弯。保持肋骨安稳，向两侧拉开弹力带，再慢慢合回。图为正面，起始时手臂向前。',faceStand+'83,39 88,42',faceStand+'98,39 120,40',{front:true,equip:'band',mark:'s'});
+  function press(name,title,benchPose,baseboard,isIncline=false){
+    entry(name,title,'降至可控位置|向上推起','双脚踏稳，肩胛贴凳。下放时从正面检查手腕是否在肘部上方；推起时脚和臀部保持接触。',benchPose+(isIncline?'53,65 52,44':'57,83 57,61'),benchPose+(isIncline?'46,31 46,12':'43,49 43,27'),{equip:name.startsWith('杠铃')?'bar':'db',back:baseboard});
+  }
+  press('杠铃卧推','杠铃卧推 · 侧面',flat,bench);
+  press('哑铃平板卧推','哑铃卧推 · 侧面',flat,bench);
+  press('哑铃上斜卧推','上斜卧推 · 侧面',incline,stroke('22,44 63,83 88,83',metal,6)+stroke('56,84 55,117',metal,3),true);
+  entry('哑铃对握推肩','对握推肩 · 正面','肩旁就位|向上推起','掌心相对，手腕与前臂对齐。向上推时保持躯干稳定；如果需要仰腰才能推起，减轻重量或缩小幅度。',faceSeat+'89,61 88,44',faceSeat+'85,34 82,14',{front:true,equip:'db',back:stroke('47,83 97,83',metal,4)});
+  entry('侧平举','侧平举 · 正面','臂垂身侧|向两侧抬起','手肘保持轻微弯曲，手臂略朝身体前方抬起。到接近肩高、肩膀仍放松的位置，控制下放。',faceStand+'88,53 91,70',faceStand+'102,38 123,40',{front:true,equip:'db',mark:'e'});
+  entry('三头绳索下压','绳索下压 · 侧面','屈肘握绳|向下伸肘','上臂靠近身体，肘的位置保持稳定。把绳索压到大腿旁，再控制手柄回升。',stand+'67,55 84,45',stand+'67,55 72,75',{equip:'cableHi',mark:'e'});
+  entry('高位下拉','高位下拉 · 正面','握住横杆|向上胸拉','大腿固定在压垫下，上身轻微后倾。肘部向下靠近肋部，把横杆拉向上胸；回程控制肩臂伸展。',faceSeat+'89,32 98,14',faceSeat+'92,64 98,54',{front:true,equip:'pulldown',back:stroke('47,83 97,83',metal,4),mark:'e'});
+  const hang='72,52 72,62 72,83 78,99 78,114 ';
+  entry('引体向上','引体向上 · 正面','悬垂稳住|屈肘上拉','从可控的悬垂开始，肘部朝向身体两侧下拉。下巴接近或越过杠时保持颈部自然，避免伸脖子或摆腿借力。',hang+'90,36 98,13','72,10 72,22 72,49 81,70 81,94 95,35 98,13',{front:true,back:overhead,mark:'e'});
+  entry('腿屈伸','器械腿屈伸 · 侧面','屈膝就位|向前伸膝','调节座椅，让膝关节与器械转轴对齐，滚垫贴近脚踝上方。大腿贴垫，缓慢伸膝并控制还原。',seat+'49,66 54,76','48,37 48,50 49,77 76,79 109,78 49,66 54,76',{equip:'roller',back:chair,mark:'k'});
+  entry('坐姿腿弯举','坐姿腿弯举 · 侧面','小腿向前|脚跟向下回收','膝盖对齐器械转轴，大腿用压垫固定。脚跟向座椅下方拉，保持骨盆贴座，不抬臀。','48,37 48,50 49,77 76,79 109,80 49,66 54,76','48,37 48,50 49,77 76,79 65,109 49,66 54,76',{equip:'roller',back:chair,mark:'k'});
+  entry('站姿提踵','站姿提踵 · 脚踝侧面','脚掌踩稳|抬起脚跟','用手轻扶固定物。前脚掌均匀承重，脚跟向上抬起，脚踝保持稳定，再缓慢落回。',stand+'74,49 87,49','66,15 64,28 62,60 65,84 62,108 74,44 87,49',{mark:'a',feet:'74,118',back:stroke('88,37 88,118',metal,3)});
+  entry('悬垂举腿','悬垂举腿 · 屈膝版本','稳住悬垂|屈膝卷骨盆','先消除身体前后摆动。呼气时把膝盖提向躯干，并轻轻卷起骨盆；缓慢放下双腿。','70,39 66,49 65,74 67,93 65,112 69,30 72,13','70,39 66,49 63,72 86,63 91,84 69,30 72,13',{back:overhead,mark:'p'});
+  entry('绳索卷腹','跪姿绳索卷腹 · 侧面','高跪握绳|躯干卷曲','双手将绳端固定在头部两侧，髋部位置保持稳定。呼气时缩短肋骨与骨盆间的距离，再缓慢回到起点。','69,51 64,61 56,86 60,114 35,114 79,68 73,51','82,73 76,74 57,86 60,114 35,114 86,86 85,73',{back:'',equip:'cableHi',mark:'p',feet:'27,116'});
+  entry('杠铃划船','杠铃划船 · 侧面','髋向后折叠|肘向后划','脚掌踩稳，髋部后移，上身前倾并保持背部自然。杠铃靠近身体拉向下肋，躯干角度保持稳定。','86,42 76,50 49,63 65,88 56,115 78,68 77,86','86,42 76,50 49,63 65,88 56,115 55,48 63,64',{equip:'bar',mark:'e'});
+  entry('坐姿划船','坐姿划船 · 侧面','双臂向前|手柄靠近腹部','脚踩稳，胸口抬起。肘部沿身体两侧向后移动，手柄拉向腹部，避免前后摇摆借力。','55,37 54,49 52,78 79,76 106,98 72,54 89,60','55,37 54,49 52,78 79,76 106,98 43,67 64,68',{equip:'cableMid',back:stroke('35,86 74,86',metal,5)+stroke('102,105 117,84',metal,5),mark:'e'});
+  entry('面拉','绳索面拉 · 侧面','双臂向前|绳端拉向脸侧','滑轮调到脸的高度附近。手肘向外打开，把绳端拉向脸的两侧，控制回程，全程保持颈部放松。',stand+'80,35 97,34',stand+'49,35 68,25',{equip:'face',mark:'e'});
+  entry('二头弯举','哑铃弯举 · 侧面','上臂垂直|屈肘举起','保持上臂贴近身体，掌心向前。只移动前臂，慢慢下放；侧面检查身体有没有后仰。',stand+'65,56 68,75',stand+'65,56 77,39',{equip:'db',mark:'e'});
+  const rails=stroke('67,100 128,38',metal,2)+stroke('11,66 31,100 52,99',metal,6);
+  entry('腿推','斜板腿推 · 侧面','屈膝承重|整脚推开','臀部和下背贴垫，双膝顺脚尖方向。回落到骨盆仍贴垫的深度；推开时留出余量，避免膝盖猛撞伸直。','18,56 23,66 43,92 55,62 78,68 30,81 40,88','18,56 23,66 43,92 72,72 99,51 30,81 40,88',{mark:'k'},{feet:'81,58',back:rails+stroke('70,57 87,76',metal,5)},{feet:'102,41',back:rails+stroke('91,40 108,59',metal,5)});
+  entry('分腿蹲（上身直立）','原地分腿蹲 · 侧面','前后站稳|后膝向下','双脚前后错开，左右留出平衡空间。前脚全掌压地，后脚跟抬起；向下屈膝，再用前脚推起。','67,19 65,31 65,60 78,87 83,115 63,48 63,64','66,44 65,55 62,82 86,85 83,115 65,71 66,88',{mark:'k'},{leg2:'52,86 39,110 46,117'},{leg2:'50,110 32,111 37,117'});
+  entry('俯卧腿弯举','俯卧腿弯举 · 侧面','小腿伸展|脚跟向臀部','将膝关节对准器械转轴，滚垫放在脚踝后上方。髋前侧贴垫，弯膝带动滚垫，再慢慢还原。','23,65 34,69 63,70 83,76 111,80 32,84 20,79','23,65 34,69 63,70 83,76 82,49 32,84 20,79',{back:bench,equip:'roller',mark:'k'},{feet:'118,78'},{feet:'88,48'});
+  entry('健腹轮','跪姿健腹轮 · 侧面','肩在轮上方|轮向前滚','膝下垫软垫，收紧腹部与臀部，髋与肩一起向前。只滚到腰部仍然稳定的位置，再控制回收。','81,61 73,72 51,80 51,114 27,115 78,91 81,112','100,84 89,88 64,98 51,114 27,115 105,98 122,112',{equip:'wheel',mark:'p',feet:'18,117'});
+  entry('侧桥','前臂侧桥 · 正面观察身体轴线','侧卧支肘|抬髋保持','肘部在肩膀正下方，用前臂压地。抬起髋部，让头、躯干和脚踝连成一线；保持呼吸，左右都做。','28,73 34,84 66,109 87,110 114,114 34,116 15,116','26,70 35,79 66,93 90,104 114,114 35,116 15,116',{mark:'p',feet:'122,116'});
+  entry('胸托划船','胸托划船 · 侧面','胸贴支撑垫|向后拉肘','将胸垫调至胸骨附近，双脚踩稳。肩胛随手臂自然前伸，拉时让肘沿躯干向后，回放时保持胸部贴垫。','76,29 67,40 49,73 75,84 84,114 84,51 106,54','76,29 67,40 49,73 75,84 84,114 43,55 65,57',{back:stroke('43,80 63,80 79,42',metal,5)+stroke('50,80 50,118',metal,3),mark:'e',equip:'cableMid'});
+  entry('反向支撑','反向支撑 · 仰面','坐姿后撑|抬髋稳住','双腿向前伸直，双手在身后支撑，脚跟踩稳。抬髋至躯干和腿大致成直线，保持自然呼吸。','40,67 43,80 64,111 90,112 117,115 36,97 30,116','24,71 35,77 65,90 91,102 117,115 34,97 33,116',{mark:'p',feet:'120,106'});
+  entry('平板支撑','前臂平板支撑 · 侧面','双膝着地|脚尖支撑','前臂贴地，肘在肩下方。收紧腹部，膝盖抬离地面，头、躯干与腿保持一线。','113,98 103,93 73,95 51,115 25,107 103,116 124,116','114,95 102,92 73,96 48,101 22,106 102,116 124,116',{mark:'p',feet:'26,117'});
+  entry('山羊挺身静态','山羊挺身静态 · 侧面','调整靠垫|躯干成一线','将靠垫调至髋部折痕下方，双脚卡稳。俯身就位后收紧腹部与臀部，将上身抬至与双腿成直线并保持静止，避免过度反弓腰部。','96,95 86,87 64,74 44,96 28,115 92,98 89,86','110,64 97,67 64,74 44,96 28,115 95,77 86,70',{mark:'p',feet:'23,117',back:stroke('22,117 44,117',metal,4)+stroke('55,74 71,74',metal,6)+stroke('63,76 52,117',metal,3)+stroke('32,104 42,104',metal,4)});
+  const checks={
+  '山羊挺身静态':'视线看向前下方，保持肋骨微收、呼吸平稳。做稳 60 秒后再考虑胸前抱 5 kg 杠铃片，腰部刺痛时立刻停止。',
+  '反向支撑':'肩膀远离耳朵，不靠过度挺腰抬髋。肩或手腕不适时停止。',
+  '平板支撑':'眼睛看向地面，继续呼吸。腰部开始下沉时结束这一组。',
+  '肩部热身':'用轻阻力，避免耸肩或腰部后仰。肩部疼痛时停止。',
+  '热身':'先慢做几次检查活动范围，再逐级增加负荷。热身组不计入成绩。',
+  '杠铃卧推':'杠铃落向胸骨中下段，再略向肩上方推回。勿弹胸，重组请用保护架或同伴保护。',
+  '哑铃平板卧推':'两侧同时下降，肘与躯干约成 45°，肩前不适就缩小幅度。',
+  '哑铃上斜卧推':'先用较低斜度，前臂近竖直。别让哑铃向脸部漂移。',
+  '杠铃深蹲':'下蹲前吸气撑紧腹部。侧看杠铃大致在脚掌中部上方，髋与肩同步起身。',
+  '腿推':'调整靠背并设置安全限位。脚跟离板或骨盆开始卷起之前就停止回落。',
+  '分腿蹲（上身直立）':'左右脚像踩两条平行线。先徒手扶架练稳，两侧以较弱侧的次数为准。',
+  '坐姿腿弯举':'起点膝盖接近伸直，缓慢回放，避免配重片撞击。',
+  '俯卧腿弯举':'握稳把手，髋一旦抬起就缩小幅度或减重，别用腰甩起。',
+  '站姿提踵':'膝微松，顶端停一拍。脚跟顺着第二脚趾方向移动，别向外翻。',
+  '腿屈伸':'握住把手，顶端停一拍，不用惯性甩腿或撞到关节末端。',
+  '高位下拉':'横杆在脸前通过，不拉到颈后。身体后仰幅度保持不变。',
+  '引体向上':'保持胸廓与骨盆对齐，避免突然坠落。无法控制回程时改用辅助。',
+  '胸托划船':'若胸部离开靠垫才能拉到位，减轻负重。器械握把高度按身高调节。',
+  '杠铃划船':'腹部持续撑紧。若每次起拉都要抬胸甩杠，改轻重量或用胸托。',
+  '坐姿划船':'膝盖略弯，回程允许肩胛向前滑动，腰背角度不变。',
+  '哑铃对握推肩':'肘略在躯干前方，让肩胛随上举自然转动。肩部出现夹痛时停止。',
+  '侧平举':'减轻重量，拇指朝前或略朝上。手腕别高于肘，避免摆腰。',
+  '三头绳索下压':'手腕与前臂对齐，伸肘末端绳头自然分开，不靠压肩完成。',
+  '面拉':'绳端分到太阳穴旁，手腕与肘接近同高，避免探头迎绳。',
+  '二头弯举':'手腕保持中立，缓慢回到接近伸肘的位置，勿借髋部摆动。',
+  '健腹轮':'先用墙限制滚动距离。腰部开始塌陷就缩短行程。',
+  '侧桥':'肩膀远离耳朵，骨盆不向前翻。难以维持时改为屈膝支撑。',
+  '绳索卷腹':'让胸骨向骨盆靠近，手只固定绳索，避免坐向脚跟。',
+  '悬垂举腿':'每次从静止开始，先能控制屈膝版，再逐渐伸直双腿。'
+  };
+  return function poseGuide(name){
+    const item=guides.get(name);
+    if(!item) return '';
+    const frames=item.svg.map((svg,i)=>'<div class="guide-frame"><svg aria-hidden="true" viewBox="0 0 144 128">'+svg+'</svg><b class="guide-label">'+item.labels[i]+'</b></div>').join('<span class="guide-arrow" aria-hidden="true">›</span>');
+    return '<figure class="guide-figure"><figcaption>'+item.title+'</figcaption><div class="guide-stage">'+frames+'</div><p><b>动作 </b>'+item.cues+'</p><p><b>自查 </b>'+checks[name]+'</p></figure>';
+  };
+})();
+</script><script>'use strict';
+(() => {
+  const plans = [
+    {name:'上肢 A', focus:'推为主 · 胸、肩、三头', mins:45, rows:[
+      ['肩部热身','3–5 分钟','warm'],
+      ['杠铃卧推','4×5–6','core'],
+      ['哑铃上斜卧推','3×8–10','core'],
+      ['哑铃对握推肩','3×8–10','core'],
+      ['侧平举','2×12–15','bonus'],
+      ['三头绳索下压','2×12','bonus']
+    ]},
+    {name:'下肢 A', focus:'深蹲日 · 大腿与核心', mins:45, rows:[
+      ['热身','5–8 分钟','warm'],
+      ['杠铃深蹲','4×6–8','core'],
+      ['俯卧腿弯举','3×10–12','core'],
+      ['腿屈伸','3×12–15','core'],
+      ['悬垂举腿','2–3×10–15','bonus'],
+      ['站姿提踵','2×15','bonus']
+    ]},
+    {name:'上肢 B', focus:'拉为主 · 背、胸、二头', mins:45, rows:[
+      ['肩部热身','3–5 分钟','warm'],
+      ['杠铃划船 / 胸托划船','4×6–8','core'],
+      ['引体向上','3×力所能及','core'],
+      ['哑铃平板卧推','3×8–10','core'],
+      ['面拉','2×15','bonus'],
+      ['二头弯举','2×10–12','bonus']
+    ]},
+    {name:'下肢 B', focus:'腿推日 · 大腿前后侧与核心', mins:45, rows:[
+      ['热身','5–8 分钟','warm'],
+      ['腿推','4×8–10','core'],
+      ['俯卧腿弯举','3×10–12','core'],
+      ['分腿蹲（上身直立）','3×每腿 8–10','core'],
+      ['悬垂举腿','2–3×10–15','bonus'],
+      ['山羊挺身静态','2–3×45–60 秒','bonus'],
+      ['腿屈伸','2×15','bonus'],
+      ['站姿提踵','2×15','bonus']
+    ]}
+  ];
+  const legacyPlans = [
+    ['肩部热身','杠铃卧推','哑铃上斜卧推','高位下拉 / 引体向上','哑铃对握推肩','侧平举','三头绳索下压'],
+    ['热身','杠铃深蹲','腿屈伸','坐姿腿弯举','站姿提踵','悬垂举腿','绳索卷腹'],
+    ['肩部热身','杠铃划船 / 胸托划船','引体向上','哑铃平板卧推','坐姿划船','面拉','二头弯举'],
+    ['热身','腿推','分腿蹲（上身直立）','俯卧腿弯举','腿屈伸','站姿提踵','健腹轮','侧桥']
+  ];
+  const sports = ['爬坡快走','户外走路','跑步','骑行','游泳','其他有氧'];
+  const defaultWeek=['strength','strength','cardio','strength','strength','cardio','rest'];
+  const weekdays='一二三四五六日';
+  const kinds={strength:'力量',cardio:'有氧',rest:'休息'};
+  const validKind=value=>Object.prototype.hasOwnProperty.call(kinds,value);
+  const key='lianji-training-v1';
+  const byId=id=>document.getElementById(id);
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const dayString=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+  const today=()=>dayString(new Date());
+  const validDate=s=>typeof s==='string' && /^\d{4}-\d\d-\d\d$/.test(s) && dayString(new Date(s+'T12:00:00'))===s;
+  const validIndex=i=>Number.isInteger(i)&&i>=0&&i<plans.length;
+  const str=(x,n)=>typeof x==='string'&&x.length<=n;
+  const measure=(x,max)=>Number.isFinite(x)&&x>=1&&x<=max;
+  function itemMoveName(x,i,r){
+    if(x&&x.move)return x.move;
+    const planIdx=r&&validIndex(r.plan)?r.plan:0;
+    if(r&&r.planVer>=2)return plans[planIdx].rows[i]?.[0]||'动作 '+(i+1);
+    return legacyPlans[planIdx]?.[i]||plans[planIdx].rows[i]?.[0]||'动作 '+(i+1);
+  }
+  const baseLifts=[];  const optionsFor=n=>n==='高位下拉 / 引体向上'?['高位下拉','引体向上']
+    :n==='杠铃划船 / 胸托划船'?['胸托划船','杠铃划船']
+    :n==='悬垂举腿'?['悬垂举腿','绳索卷腹','健腹轮']
+    :n==='健腹轮'?['健腹轮','悬垂举腿','绳索卷腹']
+    :n==='山羊挺身静态'?['山羊挺身静态','反向支撑','平板支撑','侧桥']
+    :n==='侧桥'?['侧桥','反向支撑','平板支撑','绳索卷腹','山羊挺身静态']
+    :[n];
+  const bodyLift=n=>['引体向上','悬垂举腿','侧桥','反向支撑','平板支撑','健腹轮','山羊挺身静态'].includes(n);
+  const single=n=>/哑铃|分腿蹲|侧平举|二头弯举/.test(n);
+  const timed=n=>['侧桥','反向支撑','平板支撑','山羊挺身静态'].includes(n);
+  const unit=n=>n==='侧桥'?'秒/侧':timed(n)?'秒':n.startsWith('分腿')?'次/腿':'次';
+  const weightLabel=n=>single(n)?'单手 kg':/腿推|提踵/.test(n)?'两侧片重合计 kg':bodyLift(n)?'额外负重 kg':n.startsWith('杠铃')?'含杆总重 kg':'器械 kg';
+  const targetFor=(n,t)=>n==='引体向上'?'3×力所能及':n==='悬垂举腿'?'2–3×10–15':n==='绳索卷腹'?'2–3×10–15':n==='健腹轮'?'2–3×8–10':n==='山羊挺身静态'?'2–3×45–60 秒':n==='反向支撑'?'2–3×30–60 秒':n==='平板支撑'?'2–3×30–45 秒':n==='侧桥'?'2×每边 30 秒':t;
+  const warmupNote=n=>n==='肩部热身'?'弹力带外旋 + 面拉，各 2×15':'快走 5 分钟 + 徒手深蹲 2×10';
+  function parseTarget(t){
+    const [setsPart='',repsPart='']=String(t||'').split('×');
+    const sn=(setsPart.match(/\d+/g)||[]).map(Number);
+    const rn=(repsPart.match(/\d+/g)||[]).map(Number);
+    const goal=sn[0]||0, lo=rn[0]||0, hi=rn[1]??lo;
+    return [goal,lo,hi];
+  }
+  const efforts=['','0','1','2','3','4','pain'];
+  const effortLabels=['未记录','0 · 力竭','余 1 次','余 2 次','余 3 次','4+ 次','不适'];
+  const rirText=r=>r==='pain'?'有不适':r?'RIR\u00a0'+(r==='4'?'4+':r):'';
+  function effortField(n,x){
+    if(timed(n))return '';
+    return `<label class="effort">末组余力<select class="rir">${efforts.map((v,i)=>`<option value="${v}" ${v===x.rir?'selected':''}>${effortLabels[i]}</option>`).join('')}</select></label>`;
+  }
+  const validSets=(x)=>(x.rir===undefined||efforts.includes(x.rir))&&((x.sets===undefined&&x.move===undefined)||(str(x.move,60)&&x.move.length>0&&Array.isArray(x.sets)&&x.sets.length<=30&&x.sets.every(a=>a&&['正式','热身','辅助'].includes(a.kind)&&str(a.w,10)&&str(a.r,5)&&/^\d*\.?\d*$/.test(a.w)&&/^\d*$/.test(a.r))));
+  function validateLiftItem(x){
+    if(x.sets&&x.sets.some(a=>!Number.isInteger(+a.r)||!measure(+a.r,3600)||(!a.w&&!bodyLift(x.move))||+a.w<0||+a.w>1500||a.w.length>10||a.r.length>5)){
+      return x.move+'：请补齐重量和次数，或删除未做的组。徒手可填 0。';
+    }
+    if(x.rir&&x.rir!=='pain'&&!(x.sets&&x.sets.some(a=>a.kind==='正式'))){
+      return x.move+'：请先记录正式组，或把余力改为未记录。';
+    }
+    return '';
+  }
+  function readItem(i){
+    const root=byId('lift-'+i);
+    const sets=Array.from(root.querySelectorAll('.setrow'),row=>({kind:row.querySelector('select').value,w:row.querySelector('.kg').value,r:row.querySelector('.reps').value})).filter(a=>a.r||a.w);
+    const fallback=optionsFor(plans[store.selected].rows[i][0])[0];
+    return {rir:root.querySelector('.rir')?.value||'',actual:byId('actual-'+i).value,done:byId('done-'+i).checked,move:root.querySelector('.move')?.value||fallback,sets};
+  }
+  const loadText=w=>+w?Number(w)+' kg':'自重';
+  function summarize(sets,n){
+    const groups=[];
+    for(const a of sets){
+      let g=groups.at(-1);
+      if(!g||g.kind!==a.kind||+g.w!==+a.w){g={kind:a.kind,w:a.w,r:[]};groups.push(g)}
+      g.r.push(+a.r);
+    }
+    return groups.map(g=>(g.kind==='正式'?'':g.kind+' ')+loadText(g.w)+' × '+g.r.join('/')+' '+unit(n)).join(' · ');
+  }
+  function timeline(n,until=null){
+    const data=[];
+    const cutoff=until?store.records.indexOf(until):-1;
+    for(const [index,record] of store.records.entries()){
+      if(until&&record.date===until.date&&index>cutoff)continue;
+      if(record.type!=='strength'||(until&&record.date>until.date))continue;
+      for(const x of record.items){
+        if(x.move!==n||!x.sets)continue;
+        const sets=x.sets.filter(a=>a.kind==='正式'&&+a.r>0);
+        if(sets.length||x.rir==='pain'||x.sets.some(a=>a.kind==='辅助'))data.push({date:record.date,sets,rir:x.rir,aux:x.sets.some(a=>a.kind==='辅助'),plan:record.plan});
+      }
+    }
+    const seed=baseLifts.find(a=>a[0]===n);
+    if(seed&&(!until||seed[1]<=until.date)&&!data.some(a=>a.date===seed[1])&&(seed[3].length||!data.length)){
+      data.unshift({date:seed[1],sets:seed[3].map(r=>({kind:'正式',r,w:seed[2]})),seed:true,note:seed[4],weight:seed[2],aux:n==='引体向上',plan:n==='腿屈伸'?3:undefined});
+    }
+    return data.reverse().sort((a,b)=>b.date.localeCompare(a.date));
+  }
+  function heaviest(sets){
+    const w=Math.max(...sets.map(s=>+s.w));
+    return {w,rows:sets.filter(x=>+x.w===w)};
+  }
+  function groupSummary(sets,n){
+    const formal=sets.filter(s=>s.kind==='正式'&&+s.r>0&&(s.w!==''||bodyLift(n)));
+    if(!formal.length)return '';
+    const {w,rows}=heaviest(formal);
+    return '正式 '+formal.length+' 组'+(rows.length<formal.length?' · 最重 '+loadText(w)+' 做了 '+rows.length+' 组':'');
+  }
+  function variedAdvice(n,a,goal,lo,hi){
+    const {w,rows}=heaviest(a.sets), total=a.sets.length;
+    const label=loadText(w), weakest=Math.min(...rows.map(x=>+x.r));
+    const prefix='正式 '+total+' 组，最重 '+label+' 做了 '+rows.length+' 组。';
+    const missed=a.sets.find(x=>+x.r<lo);
+    if(missed)return prefix+loadText(missed.w)+' 有一组低于 '+lo+' '+unit(n)+'，先稳住次数，不加组。';
+    if(total<goal)return prefix+'待补 '+(goal-total)+' 组，目标 '+goal+' 组，每组 ≥ '+lo+' '+unit(n)+'。';
+    if(weakest<hi)return prefix+'保持组数，最重的几组里，最少那组从 '+weakest+' 提到 '+(weakest+1)+' '+unit(n)+'。';
+    return prefix+'已满 '+goal+' 组，维持原重。';
+  }
+  function advice(n,t,list,plan,tier){
+    const [a,b]=list;
+    if(a?.rir==='pain')return '有不适，暂停此动作';
+    if(!a&&timed(n))return n==='山羊挺身静态'?'按秒逐组记录，做稳 60 秒后再考虑抱 5 kg 杠铃片。':'按秒逐组记录，保持姿势稳定，计时结束前也可停下。';
+    if(!a)return n==='侧平举'?'每手 4–6 kg 起步，保持躯干稳定。':n==='哑铃对握推肩'?'肩部无痛再推，先用轻重量试做。':n==='三头绳索下压'?'维持原重量，先做稳 2×12。':'先记录一轮正式组，保留 1–2 次余力。';
+    if(a.seed&&!a.sets.length)return '先记录每组次数';
+    if(!a.sets.length)return a.aux?'记录辅助量，逐步增加独立完成的次数。':'先补齐每组'+unit(n)+'，暂不加重。';
+    const [goal,lo,hi]=parseTarget(t);
+    if(a.rir==='0'){
+      const sameLow=x=>x&&!x.aux&&x.plan===plan&&x.sets.length&&x.sets.every(s=>+s.w===+a.sets[0].w)&&x.sets.some(s=>+s.r<lo);
+      if(lo&&sameLow(a)&&sameLow(b)&&a.date!==b.date&&+a.sets[0].w>0)return '连续未达标，先减重';
+      return '余力不足，维持或减重';
+    }
+    if(n==='引体向上')return a.aux||a.sets.length<goal?'先争取 3 组独立完成，辅助组单独记。':'保持无摆动，尝试总次数多 1 次。';
+    const w=+a.sets[0].w, label=loadText(w);
+    if(timed(n)){
+      const min=Math.min(...a.sets.map(s=>+s.r));
+      if(a.aux)return '先稳定独立支撑，辅助组单独记录。';
+      if(a.sets.length<goal)return '上次完成 '+a.sets.length+' 组，目标 '+goal+' 组，每组从 '+lo+' '+unit(n)+' 开始。';
+      if(min<lo)return '最短一组 '+min+' '+unit(n)+'，先稳定姿势，暂不延长。';
+      if(min<hi)return '保持组数，最短一组可试 '+Math.min(hi,min+5)+' '+unit(n)+'。';
+      return n==='山羊挺身静态'&&!w?'时长已达标，做稳后可抱 5 kg 杠铃片。':'时长已达标，维持 '+goal+' 组，保持呼吸平稳。';
+    }
+    if(n==='腿屈伸'&&plan!==a.plan)return '另一套计划的组次不同，按本次 '+t+' 选重。';
+    if(!a.sets.every(x=>+x.w===w))return variedAdvice(n,a,goal,lo,hi);
+    if(a.aux)return '正式 '+a.sets.length+' 组，辅助另计。保持 '+label+'，先稳定独立完成的次数。';
+    const low=x=>x.sets.some(v=>+v.r<lo);
+    if(low(a)){
+      if(b&&b.date!==a.date&&!b.aux&&low(b)&&b.sets.every(v=>+v.w===w)&&w>0&&(n!=='腿屈伸'||b.plan===plan))return '连续两次未达下限，试降约 10% 至 '+(Math.round(w*1.8)/2)+' kg，按器械取整。';
+      return label+' 不加重，先让每组达到 '+lo+' '+unit(n)+'。';
+    }
+    if(a.sets.length<goal)return label+'，做满 '+goal+' 组，试 '+[...a.sets.map(x=>Math.min(+x.r,hi)),...Array(goal-a.sets.length).fill(lo)].join('/')+' '+unit(n)+'。';
+    const min=Math.min(...a.sets.map(x=>+x.r));
+    if(min<hi)return label+'，最少那组从 '+min+' 提到 '+(min+1)+' '+unit(n)+'。';
+    if(!w||bodyLift(n))return '达标 · 控制回程';
+    const step=n==='杠铃深蹲'||n==='腿推'?5:n.startsWith('杠铃')||n==='胸托划船'?2.5:n==='哑铃平板卧推'||n==='哑铃上斜卧推'||n==='哑铃对握推肩'?2:single(n)?1:0;
+    const easy=x=>x&&!x.seed&&!x.aux&&x.plan===plan&&Number(x.rir)>=3&&x.sets.length===goal&&x.sets.every(s=>+s.w===w&&+s.r>=hi);
+    const optional=tier!=='bonus'&&easy(a)&&easy(b)&&a.date!==b.date&&goal<=4?
+      ' 无法小幅加重且已恢复，可选原重加 1 组（共 '+(goal+1)+' 组），二选一。':'';
+    return '有余力时'+(step?'可试 '+(w+step)+'\u00a0kg':'可试加一小格')+'，从 '+goal+'×'+lo+' 开始。'+optional;
+  }
+  function trend(n,list){
+    const entries=list.filter(r=>!r.seed&&r.sets.length).slice(0,6);
+    if(!entries.length)return '';
+    const total=e=>e.sets.reduce((sum,s)=>sum+Number(s.r),0);
+    const max=Math.max(...entries.map(total),1);
+    return `<details class="trends"><summary>近期表现 · ${entries.length} 次</summary>
+      ${entries.map(r=>`<div class="trend-row"><div><time>${r.date}</time><b>${r.sets.length} 组 · ${total(r)} ${unit(n)}</b></div>
+      <div class="track"><i style="width:${100*total(r)/max}%"></i></div>
+      <span>${summarize(r.sets,n)}${r.rir?' · '+rirText(r.rir):''}</span></div>`).join('')}</details>`;
+  }
+  function insight(n,t,plan,tier){
+    const list=timeline(n), a=list[0];
+    if(!a)return '';
+    const last=a.sets.length?summarize(a.sets,n):a.aux?'辅助组':a.rir==='pain'?'暂停':loadText(a.weight);
+    return `<div class="last"><b>${a.seed?'起点':'上次'}</b><span>${last}${a.rir?' · '+rirText(a.rir):''}</span></div><div class="tip"><b>下次</b><span>${advice(n,t,list,plan,tier)}</span></div>${trend(n,list)}`;
+  }
+  function setRow(n,a={}){
+    return `<div class="setrow"><select aria-label="组别">${['正式','热身','辅助'].map(k=>`<option ${a.kind===k?'selected':''}>${k}</option>`).join('')}</select><input aria-label="重量" type="number" min="0" max="1500" step="any" inputmode="decimal" class="kg" placeholder="${bodyLift(n)?'自重':'kg'}" value="${esc(a.w??'')}"><input type="number" class="reps" aria-label="次数或秒数" min="1" max="3600" inputmode="numeric" placeholder="${unit(n)}" value="${esc(a.r??'')}"><button type="button" data-del aria-label="删除这组">×</button></div>`;
+  }
+  function exercise([name,spec,tier='core'],i,x){
+    const choices=optionsFor(name), n=x.move&&choices.includes(x.move)?x.move:choices[0], t=targetFor(n,spec);
+    const badge=tier==='warm'?'<span class="tier-pill warm">热身</span>':tier==='bonus'?'<span class="tier-pill bonus">加分</span>':'<span class="tier-pill core">必做</span>';
+    return `<article id="lift-${i}" data-index="${i}" data-tier="${tier}" class="exercise tier-${tier}${x.done?' is-done':''}"><div class="exercise-main"><input type="checkbox" id="done-${i}" ${x.done?'checked':''}>${choices.length>1?`<select class="move" aria-label="选择动作">${choices.map(c=>`<option ${c===n?'selected':''}>${c}</option>`).join('')}</select>`:`<label for="done-${i}">${n}</label>`}<span class="target">${t}</span></div>
+    ${tier==='warm'?`<div class="warm-cue">${badge}<span>${warmupNote(n)}</span></div>`:insight(n,t,store.selected,tier)}
+    <div class="exercise-tools"><details ${x.actual||x.sets?.length?'open':''}><summary>${tier==='warm'?'实际记录':'记录组次'}</summary>
+    ${tier==='warm'?'':`<div class="setlabel">${weightLabel(n)} · ${unit(n)}${n==='引体向上'?' · 辅助减重':''}</div><div class="group-summary" aria-live="polite">${groupSummary(x.sets||[],n)}</div><div class="setlist">${(x.sets?.length?x.sets:[{}]).map(a=>setRow(n,a)).join('')}</div><div class="set-actions"><button type="button" data-add>＋ 下一组</button><button type="button" data-copy>复制上组</button></div>${effortField(n,x)}`}
+    <input aria-label="动作备注" id="actual-${i}" maxlength="300" placeholder="备注" value="${esc(x.actual)}"></details><details class="guide"><summary>动作图解</summary><div data-guide="${esc(n)}"></div></details></div></article>`;
+  }
+  function renderExercises(selected,d){
+    const html=[];
+    let lastTier='';
+    selected.rows.forEach((row,i)=>{
+      const tier=row[2]||'core';
+      if(tier!==lastTier){
+        if(tier==='core')html.push('<div class="tier-head tier-head-core"><span>必做 · 3 项</span><small>先完成这 3 项 · 约 35–40 分钟</small></div>');
+        if(tier==='bonus')html.push('<div class="tier-head tier-head-bonus"><span>加分项 · 选做</span><small>有余力再做，没做不算失败</small></div>');
+        lastTier=tier;
+      }
+      html.push(exercise(row,i,d.items[i]));
+    });
+    return html.join('');
+  }
+  byId('exercises').onclick=e=>{
+    const btn=e.target.closest('button');if(!btn)return;
+    const root=btn.closest('.exercise'), i=+root.dataset.index, box=root.querySelector('.setlist'),x=readItem(i);
+    if(btn.hasAttribute('data-del'))btn.closest('.setrow').remove();
+    else{
+      if(box.children.length>=30)return say('单个动作最多 30 组。');
+      const a=x.sets.at(-1);
+      box.insertAdjacentHTML('beforeend',setRow(x.move,btn.hasAttribute('data-copy')?a:{w:a?.w}));
+    }
+    root.querySelector('.group-summary').textContent=groupSummary(readItem(i).sets,x.move);
+    setDraft();
+  };
+  byId('exercises').addEventListener('input',e=>{
+    const root=e.target.closest('.exercise');if(!root)return;
+    const i=+root.dataset.index;
+    if(e.target.matches('.move')){
+      const prev=draft().items[i];
+      if((prev.sets?.length||prev.actual||prev.done||prev.rir)&&!confirm('切换会清空该动作本次草稿，继续吗？')){e.target.value=prev.move||optionsFor(plans[store.selected].rows[i][0])[0];return;}
+      root.outerHTML=exercise(plans[store.selected].rows[i],i,{move:e.target.value,actual:'',done:false});
+    }else if(e.target.matches('#done-'+i)){
+      root.classList.toggle('is-done',e.target.checked);
+    }else if(e.target.closest('.setrow')){
+      if(e.target.matches('.reps')&&+e.target.value>0){byId('done-'+i).checked=true;root.classList.add('is-done');}
+      const x=readItem(i);
+      root.querySelector('.group-summary').textContent=groupSummary(x.sets,x.move);
+    }
+  });
+
+  const empty=()=>({v:1,next:0,selected:0,drafts:[null,null,null,null],records:[]});
+  // Newer workout dates win. A tie goes to the last entry saved for that date.
+  function latestStrength(records){
+    let last=null;
+    for(const r of records)if(r.type==='strength'&&(!last||r.date>=last.date))last=r;
+    return last;
+  }
+  function alignRotation(s){
+    const last=latestStrength(s.records);
+    if(!last)return s;
+    const next=(last.plan+1)%plans.length;
+    return {...s,next,selected:s.selected===s.next&&!s.drafts[s.selected]?next:s.selected};
+  }
+  function rotationHint(){
+    const last=latestStrength(store.records);
+    byId('rotation-info').textContent=last&&sessionDate.value&&sessionDate.value<last.date?
+      '补录 · 下次仍是'+plans[store.next].name:'';
+  }
+  function validSession(s){
+    return !!s && validDate(s.date)&&str(s.note,1500)&&Array.isArray(s.items)&&s.items.length>=1&&s.items.length<=30&&s.items.every(x=>x&&validSets(x)&&typeof x.done==='boolean'&&str(x.actual,300));
+  }
+  function validRecord(r){
+    if(!r||!validDate(r.date)||!str(r.id,100)||!r.id) return false;
+    if(r.type==='strength') return validIndex(r.plan)&&validSession(r);
+    if(r.type==='cardio') return sports.includes(r.sport)&&Number.isInteger(r.minutes)&&measure(r.minutes,1440);
+    return r.type==='body'&&(r.weight!==null||r.waist!==null)&&(r.weight===null||measure(r.weight,650))&&(r.waist===null||measure(r.waist,350));
+  }
+  function valid(s){
+    return s&&s.v===1&&validIndex(s.next)&&validIndex(s.selected)&&Array.isArray(s.drafts)&&s.drafts.length===4&&s.drafts.every(d=>d===null||validSession(d))&&Array.isArray(s.records)&&s.records.every(validRecord)&&new Set(s.records.map(r=>r.id)).size===s.records.length&&validSchedule(s.schedule)&&validHabits(s.habits);
+  }
+  function validHabits(h){
+    return h===undefined||!!(h&&typeof h==='object'&&!Array.isArray(h)&&Object.entries(h).every(([day,v])=>validDate(day)&&v&&typeof v==='object'&&!Array.isArray(v)&&(v.c===undefined||typeof v.c==='boolean')&&(v.w===undefined||(Number.isInteger(v.w)&&v.w>=0&&v.w<=15000))));
+  }
+  function validSchedule(config){
+    return config===undefined||!!(config&&Array.isArray(config.template)&&config.template.length===7
+      &&config.template.every(validKind)&&config.days&&typeof config.days==='object'
+      &&!Array.isArray(config.days)&&Object.entries(config.days).every(([day,kind])=>validDate(day)&&validKind(kind)));
+  }
+  let store=empty(), timer=0, lastSaved=null, storageError=false;
+  function say(msg){
+    clearTimeout(timer); byId('notice').textContent=msg;
+    timer=setTimeout(()=>{byId('notice').textContent='';},5000);
+  }
+  try{
+    lastSaved=localStorage.getItem(key);
+    if(lastSaved!==null){const loaded=JSON.parse(lastSaved);if(!valid(loaded))throw Error();store=alignRotation(loaded);}
+  }catch{storageError=true;say('当前存储不可用或数据异常。可在历史记录中导出备份。');}
+  function save(next){
+    try{
+      const serialized=JSON.stringify(next);
+      if(storageError || localStorage.getItem(key)!==lastSaved){say('本页存储不可写或记录已在其他窗口更新。请导出备份并重新打开。');return false;}
+      localStorage.setItem(key,serialized);lastSaved=serialized;store=next;return true;
+    }catch{say('保存失败，请检查浏览器存储空间并导出备份。');return false;}
+  }
+  const sessionDate=byId('session-date');
+  let manualSessionDate=false;
+  const manualFormDates=new WeakSet();
+  const recordForms=[byId('cardio-form'),byId('body-form')];
+  function refreshDefaultDates(){
+    if(!manualSessionDate)sessionDate.value=today();
+    for(const form of recordForms)if(!manualFormDates.has(form))form.elements.date.value=today();
+    byId('use-today').hidden=!manualSessionDate;
+    rotationHint();
+  }
+  function normalizeDraft(raw,planIdx){
+    const rows=plans[planIdx].rows;
+    if(!raw)return {date:today(),note:'',planVer:2,items:rows.map(()=>({done:false,actual:''}))};
+    if(raw.planVer>=2&&raw.items.length===rows.length)return raw;
+    const pool=raw.items.map((item,idx)=>({item,name:item.move||legacyPlans[planIdx]?.[idx]||''}));
+    const used=new Set();
+    const items=rows.map(([rowName])=>{
+      const allowed=optionsFor(rowName);
+      const found=pool.findIndex((p,idx)=>!used.has(idx)&&(p.name===rowName||allowed.includes(p.name)));
+      if(found>=0){used.add(found);return pool[found].item;}
+      return {done:false,actual:''};
+    });
+    return {...raw,planVer:2,items};
+  }
+  function draft(){const i=store.selected;return normalizeDraft(store.drafts[i],i);}
+  function currentDraft(){
+    return {date:manualSessionDate?sessionDate.value:today(),manualDate:manualSessionDate,planVer:2,note:byId('session-note').value,items:plans[store.selected].rows.map((_,i)=>readItem(i))};
+  }
+  function setDraft(){
+    const d=currentDraft();count(d);if(!validDate(d.date)){say('请填写有效日期，才能保存草稿。');return false;}
+    const drafts=store.drafts.slice();drafts[store.selected]=d;return save({...store,drafts});
+  }
+  function count(d){
+    const rows=plans[store.selected].rows;
+    const coreIdx=rows.map((r,i)=>r[2]==='core'?i:-1).filter(i=>i>=0);
+    const coreDone=coreIdx.filter(i=>d.items[i]?.done).length;
+    const totalDone=d.items.filter(x=>x?.done).length;
+    byId('count').textContent=`必做 ${coreDone}/${coreIdx.length} · 共 ${totalDone}/${d.items.length}`;
+    const bar=byId('session-progress');
+    if(bar)bar.style.width=(coreIdx.length?Math.round(100*coreDone/coreIdx.length):0)+'%';
+  }
+  let viewedMonth=null, editedDay=null;
+  const schedule=()=>store.schedule||{template:defaultWeek,days:{}};
+  const weekday=date=>(date.getDay()+6)%7;
+  function addDays(date,days){const result=new Date(date);result.setDate(result.getDate()+days);return result;}
+    // Body measurements are stored as net values. Raw readings never change an older backup.
+  const bodyForm=byId('body-form');
+  const tapeInput=byId('tape-reading');
+  const waistInput=bodyForm.elements.waist;
+  function netWaist(){
+    if(waistInput.value==='')return null;
+    return Math.round((waistInput.valueAsNumber-(tapeInput.checked?5:0))*10)/10;
+  }
+  function previewWaist(){
+    const tape=tapeInput.checked;
+    const net=netWaist();
+    byId('waist-label').textContent=tape?'卷尺读数（cm）':'净腰围（cm）';
+    waistInput.min=tape?'6':'1';waistInput.max=tape?'355':'350';
+    byId('waist-preview').textContent=net===null?'':!measure(net,350)?'读数无效':tape?'净腰围 '+net+' cm':'';
+  }
+  waistInput.addEventListener('input',previewWaist);
+  tapeInput.addEventListener('change',previewWaist);
+  previewWaist();
+
+  let chosenMonday=null;
+  const mondayOf=d=>addDays(d,-weekday(d));
+  const dateLabel=d=>(d.getMonth()+1)+'/'+d.getDate();
+  function weeklyWeights(){
+    const now=new Date(), end=today();
+    const monday=chosenMonday||mondayOf(now);
+    const lastDay=addDays(monday,6);
+    const weights=new Map();
+    for(const r of store.records){
+      if(r.type==='body'&&r.weight!==null&&r.date<=end)weights.set(r.date,r.weight);
+    }
+    const week=start=>Array.from({length:7},(_,i)=>weights.get(dayString(addDays(start,i)))??null);
+    const mean=week=>{
+      const values=week.filter(v=>v!==null);
+      return values.length?values.reduce((a,b)=>a+b,0)/values.length:null;
+    };
+    const values=week(monday),current=mean(values),previous=mean(week(addDays(monday,-7)));
+    const delta=previous===null||current===null?null:Math.round((current-previous)*100)/100;
+    const num=values.filter(v=>v!==null).length;
+    const isCurrent=dayString(monday)===dayString(mondayOf(now));
+    byId('weight-week').textContent=monday.getFullYear()+' · '+dateLabel(monday)+' – '+dateLabel(lastDay);
+    byId('weight-forward').disabled=isCurrent;
+    byId('weight-home').hidden=isCurrent;
+    byId('weight-avg').textContent=current===null?'暂无记录':current.toFixed(2)+' kg';
+    byId('weight-days').textContent=(isCurrent?'本周已称 ':'已称 ')+num+' 天';
+    byId('weight-compare').textContent=previous===null?'':'上周均重 '+previous.toFixed(2)+' kg'+(delta===null?'':'　'+(delta===0?'持平':(delta>0?'+':'−')+Math.abs(delta).toFixed(2)+' kg'));
+    byId('weight-strip').innerHTML=values.map((v,i)=>`<span class="${v!==null?'has-weight':''}">${weekdays[i]}<b>${v===null?'–':v}</b></span>`).join('');
+  }
+  byId('weight-back').onclick=()=>{chosenMonday=addDays(chosenMonday||mondayOf(new Date()),-7);weeklyWeights()};
+  byId('weight-forward').onclick=()=>{
+    if(!chosenMonday)return;
+    const next=addDays(chosenMonday,7);
+    chosenMonday=dayString(next)>=dayString(mondayOf(new Date()))?null:next;weeklyWeights();
+  };
+  byId('weight-home').onclick=()=>{chosenMonday=null;weeklyWeights()};
+
+
+  const dateFor=day=>new Date(day+'T12:00:00');
+  function planned(date){
+    const {template,days}=schedule();
+    return days[dayString(date)]||template[weekday(date)];
+  }
+  function moveMonth(step){
+    const reference=viewedMonth||new Date();
+    viewedMonth=new Date(reference.getFullYear(),reference.getMonth()+step,1,12);
+    renderMonth();
+  }
+  function renderMonth(){
+    weeklyWeights();
+    const reference=viewedMonth||new Date();
+    const year=reference.getFullYear(), month=reference.getMonth(), currentDay=today();
+    const first=new Date(year,month,1,12), count=new Date(year,month+1,0,12).getDate();
+    const overrides=schedule().days;
+    const monthRows=store.records.filter(r=>r.date.slice(0,7)===dayString(first).slice(0,7)&&r.type!=='body');
+    const actualDays=new Map();
+    for(const r of monthRows){
+      if(!actualDays.has(r.date))actualDays.set(r.date,new Set());
+      actualDays.get(r.date).add(r.type);
+    }
+    const days=actualDays.size;
+    const strength=monthRows.filter(r=>r.type==='strength').length;
+    const minutes=monthRows.reduce((sum,r)=>sum+(r.type==='cardio'?r.minutes:0),0);
+    byId('stats').innerHTML=`<div><b>${days}</b>训练天数</div><div><b>${strength}</b>力量次数</div><div><b>${minutes}</b>有氧分钟</div>`;
+    byId('month-caption').textContent=`${year} 年 ${month+1} 月`;
+    byId('month-days').innerHTML=Array.from({length:count},(_,i)=>{
+      const date=addDays(first,i), day=dayString(date), kind=planned(date);
+      const isToday=day===currentDay, edited=Boolean(overrides[day]);
+      const done=actualDays.get(day),trained=!!done;
+      const actual=trained?(done.size===2?'双练':kinds[[...done][0]]):kinds[kind];
+      const unlogged=!trained&&day<currentDay&&kind!=='rest';
+      const h=store.habits?.[day];
+      const hGoal=isTrainingDay(day)?3100:2600;
+      const cDone=Boolean(h?.c), wDone=Boolean(h?.w&&h.w>=hGoal);
+      const dots=(cDone||wDone)?`<span class="habit-dots" aria-hidden="true">${cDone?'<i class="dot-c"></i>':''}${wDone?'<i class="dot-w"></i>':''}</span>`:'';
+      const hLabel=(cDone?'，肌酸已打卡':'')+(h?.w?'，饮水'+(h.w/1000).toFixed(1)+'升':'');
+      const label=`${month+1}月${i+1}日，周${weekdays[weekday(date)]}，计划${kinds[kind]}${trained?'，已完成'+actual:unlogged?'，未记录训练':''}${edited?'，已单独调整':''}${hLabel}`;
+      const status=trained?' is-trained':unlogged?' is-unlogged':'';
+      const column=i===0?`style="grid-column-start:${weekday(first)+1}"`:'';
+      return `<button type="button" data-day="${day}" class="month-day day-${kind}${isToday?' is-today':''}${edited?' is-edited':''}${status}" aria-label="${label}" ${column} ${isToday?'aria-current="date"':''}><strong>${i+1}</strong><small>${actual}</small>${dots}${status?`<span class="month-status" aria-hidden="true">${trained?'✓':'–'}</span>`:''}</button>`;
+    }).join('');
+  }
+  function openSchedule(day){
+    editedDay=day;
+    byId('schedule-heading').textContent=day||'每周排班';
+    byId('swap-days').hidden=!day;
+    byId('reset-day').hidden=!day||!schedule().days[day];
+    byId('schedule-hint').textContent='';
+    const sh=byId('schedule-habit');
+    if(day){
+      const h=store.habits?.[day];
+      if(h&&(h.c||h.w)){
+        const goal=isTrainingDay(day)?3100:2600;
+        const parts=[];
+        if(h.c)parts.push('肌酸 ✓');
+        if(h.w)parts.push('饮水 '+(h.w/1000).toFixed(1)+' / '+(goal/1000).toFixed(1)+' L');
+        sh.textContent='打卡：'+parts.join(' · ');
+      }else sh.textContent='';
+    }else sh.textContent='';
+    const rows=day?[[day,planned(dateFor(day))]]:schedule().template.map((kind,i)=>['周'+weekdays[i],kind]);
+    byId('schedule-fields').innerHTML=rows.map(([label,kind])=>`<label>${label}<select>${Object.entries(kinds)
+      .map(([value,text])=>`<option value="${value}"${kind===value?' selected':''}>${text}</option>`).join('')}</select></label>`).join('');
+    byId('schedule-dialog').showModal();
+  }
+  function isTrainingDay(day){
+    return planned(dateFor(day))==='strength'||store.records.some(r=>r.type==='strength'&&r.date===day);
+  }
+  function renderHabits(){
+    const day=today(), entry=store.habits?.[day]||{};
+    const taken=Boolean(entry.c);
+    const ml=entry.w||0;
+    const isTrain=isTrainingDay(day);
+    const goal=isTrain?3100:2600;
+    const d=dateFor(day);
+    byId('habit-date-tag').textContent=(d.getMonth()+1)+'/'+d.getDate()+' · '+(isTrain?'力量日':'非力量日')+'（每日独立记录）';
+    const btn=byId('habit-creatine');
+    btn.setAttribute('aria-pressed',String(taken));
+    btn.textContent=taken?'✓ 肌酸':'肌酸';
+    byId('water-readout').textContent=(ml/1000).toFixed(1)+' / '+(goal/1000).toFixed(1)+' L';
+    byId('water-minus').disabled=ml<=0;
+    byId('water-plus').disabled=ml>=15000;
+    byId('habit-strip').classList.toggle('water-done',ml>=goal);
+  }
+  function updateHabit(patch){
+    const day=today(), prev=store.habits?.[day]||{};
+    const nextEntry={...prev,...patch};
+    const habits={...(store.habits||{}),[day]:nextEntry};
+    if(!nextEntry.c&&!nextEntry.w)delete habits[day];
+    if(save({...store,habits})){renderHabits();renderMonth();}
+  }
+  byId('habit-creatine').onclick=()=>updateHabit({c:!(store.habits?.[today()]?.c)});
+  byId('water-minus').onclick=()=>updateHabit({w:Math.max(0,(store.habits?.[today()]?.w||0)-500)});
+  byId('water-plus').onclick=()=>updateHabit({w:Math.min(15000,(store.habits?.[today()]?.w||0)+500)});
+  function saveSchedule(config){
+    if(!save({...store,schedule:config})){byId('schedule-hint').textContent='保存失败，请检查本机存储。';return;}
+    byId('schedule-dialog').close();
+    renderMonth();renderHabits();
+    say('排班已保存');
+  }
+  byId('prev-month').onclick=()=>moveMonth(-1);
+  byId('this-month').onclick=()=>{viewedMonth=null;renderMonth();};
+  byId('next-month').onclick=()=>moveMonth(1);
+  byId('edit-template').onclick=()=>openSchedule(null);
+  byId('month-days').onclick=e=>{const button=e.target.closest('[data-day]');if(button)openSchedule(button.dataset.day);};
+  byId('save-schedule').onclick=()=>{
+    const values=Array.from(byId('schedule-fields').querySelectorAll('select'), select=>select.value);
+    const config=schedule();
+    saveSchedule(editedDay?{...config,days:{...config.days,[editedDay]:values[0]}}:{...config,template:values});
+  };
+  byId('swap-days').onclick=()=>{
+    const date=dateFor(editedDay), tomorrow=addDays(date,1), config=schedule();
+    saveSchedule({...config,days:{...config.days,[editedDay]:planned(tomorrow),[dayString(tomorrow)]:planned(date)}});
+  };
+  byId('reset-day').onclick=()=>{
+    const config=schedule(),days={...config.days};
+    delete days[editedDay];
+    saveSchedule({...config,days});
+  };
+  function renderRotation(){
+    byId('rotation').innerHTML=plans.map((p,i)=>`<button class="plate ${i===store.next?'on':''}" data-plate="${i}" aria-label="查看${p.name}${i===store.next?'，下一次训练':''}">${p.name}</button>`).join('');
+  }
+  function preference(key,attr,on,off,button){
+    const root=document.documentElement;
+    function apply(value){
+      root.dataset[attr]=value;
+      byId(button).setAttribute('aria-pressed',String(value===on));
+      if(attr==='theme')document.querySelector('meta[name=theme-color]').content=value===on?'#0e1412':'#f4f6f4';
+    }
+    let v=off;
+    try{if(localStorage.getItem(key)===on)v=on}catch{}
+    apply(v);
+    byId(button).onclick=()=>{
+      v=v===off?on:off;apply(v);
+      try{localStorage.setItem(key,v)}catch{say('显示设置仅本次生效')}
+    };
+  }
+  preference('lj-theme','theme','dark','light','theme');
+  preference('lj-size','large','yes','no','size');
+  function display(){
+    const p=plans[store.next], selected=plans[store.selected], d=draft();
+    byId('hero-title').textContent=p.name;
+    byId('hero-desc').innerHTML=esc(p.focus.split(' · ').pop())+' <span>约 '+p.mins+' 分钟</span>';
+    byId('session-title').textContent=selected.name+' · '+selected.focus;
+    document.querySelector('.session-panel').dataset.lower=String(store.selected%2===1);
+    renderRotation();
+    byId('programs').innerHTML=plans.map((v,i)=>'<button class="program-tab" data-plan="'+i+'" aria-pressed="'+(i===store.selected)+'">'+v.name+'</button>').join('');
+    manualSessionDate=d.manualDate===true;
+    sessionDate.value=d.date;refreshDefaultDates();byId('session-note').value=d.note;count(d);
+    byId('exercises').innerHTML=renderExercises(selected,d);
+    renderMonth();renderHabits();historyList();
+  }
+  const names=[...new Set([...plans.flatMap(p=>p.rows.flatMap(r=>optionsFor(r[0]))),'高位下拉','坐姿划船','坐姿腿弯举'])];
+  function atlas(){
+    const q=byId('search').value.trim();
+    byId('atlas-list').innerHTML=names.filter(n=>n.includes(q)).map(n=>'<details class="panel guide"><summary>'+n+'</summary><div data-guide="'+n+'"></div></details>').join('')||'<p>没有匹配的动作。</p>';
+  }
+  document.addEventListener('toggle',e=>{
+    if(e.target.open&&e.target.matches('details.guide')){
+      const holder=e.target.querySelector('[data-guide]');if(!holder.hasChildNodes())holder.innerHTML=poseGuide(holder.dataset.guide);
+    }
+  },true);
+    let historyKind='all', editingRecordId=null;
+  const historySymbols={
+    strength:'M3 9v6m3-9v12m0-6h12m0-6v12m3-9v6',
+    cardio:'M2 13h5l3-10 4 18 3-11 2 3h3',
+    body:'M4 7q0-4 4-4h8q4 0 4 4v10q0 4-4 4H8q-4 0-4-4ZM8 9q4-3 8 0m-4 3 2-4'
+  };
+  const recorded=x=>Boolean(x&&(x.done||x.actual||x.sets?.length||x.rir==='pain'));
+  const isWarmupName=n=>n==='热身'||n==='肩部热身';
+  function historyItem(x,i,r){
+    if(!recorded(x))return '';
+    const name=itemMoveName(x,i,r);
+    const groups=[];
+    for(const a of x.sets||[]){
+      const prev=groups[groups.length-1];
+      if(prev&&prev.kind===a.kind&&prev.w===+a.w)prev.reps.push(+a.r);
+      else groups.push({kind:a.kind,w:+a.w,reps:[+a.r]});
+    }
+    const lines=groups.map(g=>`<div class="rep-group"><span>${g.kind==='正式'?'':`<em>${g.kind}</em>`}${loadText(g.w)}</span><strong>${g.reps.join(' / ')} <small>${unit(name)}</small></strong></div>`).join('');
+    return `<li><div class="move-line"><b>${esc(name)}</b>${x.rir?`<span class="effort-tag">${rirText(x.rir)}</span>`:x.done&&!lines?'<span class="journal-check" aria-label="已完成">✓</span>':''}</div>${lines}${x.actual?`<p class="memo">${esc(x.actual)}</p>`:''}</li>`;
+  }
+  function recordRow(r){
+    const d=dateFor(r.date);
+    let title,metric,detail='';
+    if(r.type==='strength'){
+      title=plans[r.plan].name;
+      const formal=r.items.reduce((sum,x)=>sum+(x.sets||[]).filter(a=>a.kind==='正式').length,0);
+      metric=formal?formal+' 组':r.items.filter(recorded).length+' 项';
+      detail='<ul>'+r.items.map((x,i)=>historyItem(x,i,r)).join('')+'</ul>'+(r.note?' <p class="journal-note">'+esc(r.note)+'</p>':'');
+    }else if(r.type==='body'){
+      title='体测';
+      metric=[r.weight===null?'':r.weight+' kg',r.waist===null?'':r.waist+' cm'].filter(Boolean).join(' · ');
+    }else{title=r.sport;metric=r.minutes+' 分钟';}
+    return `<details class="entry" data-id="${esc(r.id)}">
+      <summary><time datetime="${r.date}"><b>${r.date.slice(-2)}</b>周${weekdays[weekday(d)]}</time>
+        <span class="kind-icon ${r.type}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${historySymbols[r.type]}"/></svg></span>
+        <span class="entry-label"><strong>${title}</strong><span>${metric}</span></span>
+      </summary>
+      <div class="entry-body">${detail}
+        <div class="entry-actions">
+          <button type="button" class="edit-record" data-edit="${esc(r.id)}">编辑记录</button>
+          <button type="button" class="delete-record" data-delete="${esc(r.id)}">删除</button>
+        </div>
+      </div>
+    </details>`;
+  }
+  function historyList(){
+    const list=byId('history-list');
+    const open=new Set([...list.querySelectorAll('details[open]')].map(el=>el.dataset.id));
+    const rows=store.records.filter(r=>historyKind==='all'||r.type===historyKind).reverse().sort((a,b)=>b.date.localeCompare(a.date));
+    byId('history-total').textContent=rows.length+' 条';
+    const months=new Map();
+    rows.forEach(r=>{
+      const key=r.date.slice(0,7);
+      if(!months.has(key))months.set(key,[]);
+      months.get(key).push(r);
+    });
+    list.innerHTML=[...months].map(([key,entries])=>`<section class="journal-month"><h3>${key.slice(0,4)} 年 ${Number(key.slice(-2))} 月</h3><div class="journal-rows">${entries.map(recordRow).join('')}</div></section>`).join('')||'<div class="journal-empty">暂无记录</div>';
+    for(const el of list.querySelectorAll('.entry'))if(open.has(el.dataset.id))el.open=true;
+  }
+  byId('history-filter').onclick=e=>{
+    const target=e.target.closest('[data-kind]');
+    if(!target)return;
+    historyKind=target.dataset.kind;
+    for(const el of byId('history-filter').children)el.setAttribute('aria-pressed',String(el===target));
+    historyList();
+  };
+  function editLiftCard(name,x,openDefault){
+    const warm=isWarmupName(name);
+    const sets=x.sets||[];
+    const formalCount=sets.filter(a=>a.kind==='正式'&&+a.r>0).length;
+    const badge=formalCount?formalCount+' 组':x.done?'已完成':'未记录';
+    const emptyCls=formalCount||x.done?'':' is-empty';
+    return `<details class="edit-lift" data-move="${esc(name)}"${openDefault?' open':''}>
+      <summary><span class="edit-lift-title">${esc(name)}</span><span class="edit-lift-stat${emptyCls}">${badge}</span></summary>
+      <div class="edit-lift-body">
+        <label class="edit-check"><input type="checkbox" class="edit-done"${x.done?' checked':''}><span>标记已完成</span></label>
+        ${warm?'':`<div class="setlabel">${weightLabel(name)} · ${unit(name)}${name==='引体向上'?' · 辅助减重':''}</div>
+        <div class="setlist">${(sets.length?sets:[{}]).map(a=>setRow(name,a)).join('')}</div>
+        <div class="set-actions"><button type="button" data-add>＋ 下一组</button><button type="button" data-copy>复制上组</button></div>
+        ${effortField(name,x)}`}
+        <label class="edit-memo-label">动作备注<input class="edit-actual" maxlength="300" placeholder="备注" value="${esc(x.actual||'')}"></label>
+      </div>
+    </details>`;
+  }
+  function updateEditWaistPreview(){
+    const tape=byId('edit-tape'), input=byId('edit-waist'), out=byId('edit-waist-preview');
+    if(!tape||!input||!out)return;
+    const raw=input.value===''?null:input.valueAsNumber;
+    const net=raw===null?null:Math.round((raw-(tape.checked?5:0))*10)/10;
+    byId('edit-waist-label').textContent=tape.checked?'卷尺读数（cm）':'净腰围（cm）';
+    input.min=tape.checked?'6':'1';input.max=tape.checked?'355':'350';
+    out.textContent=net===null?'':!measure(net,350)?'读数无效':tape.checked?'净腰围 '+net+' cm':'';
+  }
+  function openEditRecord(id){
+    const r=store.records.find(x=>x.id===id);
+    if(!r)return;
+    editingRecordId=id;
+    const hint=byId('edit-hint'), fields=byId('edit-fields');
+    hint.textContent='';
+    if(r.type==='cardio'){
+      byId('edit-heading').textContent='编辑有氧记录';
+      fields.innerHTML=`<div class="fields">
+        <label>日期<input id="edit-date" type="date" value="${r.date}" required></label>
+        <label>运动<select id="edit-sport">${sports.map(s=>`<option${s===r.sport?' selected':''}>${s}</option>`).join('')}</select></label>
+        <label>时长（分钟）<input id="edit-minutes" type="number" step="1" min="1" max="1440" value="${r.minutes}" required></label>
+      </div>`;
+    }else if(r.type==='body'){
+      byId('edit-heading').textContent='编辑体测记录';
+      fields.innerHTML=`<div class="fields">
+        <label>日期<input id="edit-date" type="date" value="${r.date}" required></label>
+        <label>体重（kg）<input id="edit-weight" inputmode="decimal" type="number" min="1" max="650" step=".1" value="${r.weight??''}"></label>
+        <label class="waist-switch"><input type="checkbox" id="edit-tape">卷尺读数 − 5 cm</label>
+        <label><span id="edit-waist-label">净腰围（cm）</span><input id="edit-waist" inputmode="decimal" type="number" min="1" max="350" step=".1" value="${r.waist??''}"></label>
+        <output id="edit-waist-preview" aria-live="polite"></output>
+      </div>`;
+      byId('edit-waist').addEventListener('input',updateEditWaistPreview);
+      byId('edit-tape').addEventListener('change',updateEditWaistPreview);
+      updateEditWaistPreview();
+    }else{
+      byId('edit-heading').textContent='编辑 · '+plans[r.plan].name;
+      const cards=r.items.map((x,i)=>editLiftCard(itemMoveName(x,i,r),x,recorded(x))).join('');
+      const addOptions=names.filter(n=>!isWarmupName(n)).map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+      fields.innerHTML=`<div class="fields">
+        <label>训练日期<input id="edit-date" type="date" value="${r.date}" required></label>
+        <div id="edit-items" class="edit-items">${cards}</div>
+        <div class="edit-add-row"><select id="edit-add-move" aria-label="选择补录动作">${addOptions}</select><button type="button" id="edit-add-btn">＋ 添加动作</button></div>
+        <label>训练备注<textarea id="edit-note" rows="2" maxlength="1500">${esc(r.note||'')}</textarea></label>
+      </div>`;
+    }
+    byId('edit-dialog').showModal();
+  }
+  function deleteRecordById(id){
+    const r=store.records.find(x=>x.id===id);
+    if(!r)return;
+    if(!confirm('确定删除这条记录吗？删除后无法撤销。'))return;
+    const records=store.records.filter(x=>x.id!==id);
+    if(save(alignRotation({...store,records}))){
+      if(byId('edit-dialog').open)byId('edit-dialog').close();
+      editingRecordId=null;
+      display();say('记录已删除');
+    }
+  }
+  byId('history-list').addEventListener('click',e=>{
+    const editBtn=e.target.closest('[data-edit]');
+    if(editBtn){openEditRecord(editBtn.dataset.edit);return;}
+    const delBtn=e.target.closest('[data-delete]');
+    if(delBtn)deleteRecordById(delBtn.dataset.delete);
+  });
+  byId('edit-fields').addEventListener('click',e=>{
+    const btn=e.target.closest('button');if(!btn)return;
+    if(btn.id==='edit-add-btn'){
+      const move=byId('edit-add-move').value;
+      const box=byId('edit-items');
+      const existing=[...box.querySelectorAll('.edit-lift')].find(el=>el.dataset.move===move);
+      if(existing){existing.open=true;existing.scrollIntoView({block:'nearest'});return;}
+      if(box.children.length>=30){byId('edit-hint').textContent='单次训练最多 30 个动作。';return;}
+      box.insertAdjacentHTML('beforeend',editLiftCard(move,{done:true,actual:'',sets:[]},true));
+      box.lastElementChild.scrollIntoView({block:'nearest'});
+      return;
+    }
+    const card=btn.closest('.edit-lift');if(!card)return;
+    const move=card.dataset.move, list=card.querySelector('.setlist');
+    if(btn.hasAttribute('data-del')){btn.closest('.setrow').remove();}
+    else if(btn.hasAttribute('data-add')||btn.hasAttribute('data-copy')){
+      if(list.children.length>=30){byId('edit-hint').textContent='单个动作最多 30 组。';return;}
+      const rows=Array.from(list.querySelectorAll('.setrow'),row=>({kind:row.querySelector('select').value,w:row.querySelector('.kg').value,r:row.querySelector('.reps').value})).filter(a=>a.r||a.w);
+      const last=rows.at(-1);
+      list.insertAdjacentHTML('beforeend',setRow(move,btn.hasAttribute('data-copy')?last:{w:last?.w}));
+    }
+    refreshEditCardStat(card);
+  });
+  function refreshEditCardStat(card){
+    const done=card.querySelector('.edit-done');
+    const sets=Array.from(card.querySelectorAll('.setrow'),row=>({kind:row.querySelector('select').value,w:row.querySelector('.kg').value,r:row.querySelector('.reps').value})).filter(a=>a.r||a.w);
+    const formal=sets.filter(a=>a.kind==='正式'&&+a.r>0).length;
+    const stat=card.querySelector('.edit-lift-stat');
+    stat.textContent=formal?formal+' 组':done.checked?'已完成':'未记录';
+    stat.classList.toggle('is-empty',!formal&&!done.checked);
+  }
+  byId('edit-fields').addEventListener('input',e=>{
+    const card=e.target.closest('.edit-lift');
+    if(!card)return;
+    if(e.target.matches('.reps')&&+e.target.value>0)card.querySelector('.edit-done').checked=true;
+    refreshEditCardStat(card);
+  });
+  byId('save-edit').onclick=()=>{
+    const r=store.records.find(x=>x.id===editingRecordId);
+    if(!r)return;
+    const hint=byId('edit-hint');hint.textContent='';
+    const date=byId('edit-date').value;
+    if(!validDate(date)){hint.textContent='请填写有效日期。';return;}
+    let updated;
+    if(r.type==='cardio'){
+      const sport=byId('edit-sport').value;
+      const mins=Number(byId('edit-minutes').value);
+      updated={...r,date,sport,minutes:mins};
+      if(!validRecord(updated)){hint.textContent='请填写有效运动与时长（正整数分钟）。';return;}
+    }else if(r.type==='body'){
+      const wVal=byId('edit-weight').value, waistVal=byId('edit-waist').value, tape=byId('edit-tape').checked;
+      const weight=wVal===''?null:Number(wVal);
+      const waist=waistVal===''?null:Math.round((Number(waistVal)-(tape?5:0))*10)/10;
+      updated={...r,date,weight,waist};
+      if(!validRecord(updated)){hint.textContent='请至少填写一项有效的体重或腰围。';return;}
+    }else{
+      if(byId('edit-fields').querySelector('input:invalid')){hint.textContent='请检查重量和次数，次数应为正整数。';return;}
+      const items=Array.from(byId('edit-items').querySelectorAll('.edit-lift'),card=>{
+        const move=card.dataset.move;
+        const done=card.querySelector('.edit-done').checked;
+        const actual=card.querySelector('.edit-actual').value;
+        const rir=card.querySelector('.rir')?.value||'';
+        const sets=Array.from(card.querySelectorAll('.setrow'),row=>({kind:row.querySelector('select').value,w:row.querySelector('.kg').value,r:row.querySelector('.reps').value})).filter(a=>a.r||a.w);
+        return {move,done:done||sets.length>0,actual,rir,sets};
+      });
+      for(const x of items){
+        const err=validateLiftItem(x);
+        if(err){hint.textContent=err;return;}
+      }
+      if(!items.some(x=>x.done||x.actual.trim()||x.rir==='pain')){hint.textContent='请至少保留一项已完成的动作或记录。';return;}
+      updated={...r,date,note:byId('edit-note').value,items};
+      if(!validRecord(updated)){hint.textContent='请检查记录格式。';return;}
+    }
+    const records=store.records.map(item=>item.id===r.id?updated:item);
+    if(save(alignRotation({...store,records}))){
+      byId('edit-dialog').close();
+      editingRecordId=null;
+      display();say('记录已更新');
+    }else{hint.textContent='保存失败，请检查本机存储。';}
+  };
+  byId('delete-edit').onclick=()=>{if(editingRecordId)deleteRecordById(editingRecordId);};
+
+  const positions={};
+  let activePage='today';
+  window.lianjiBack=()=>{
+    if(byId('edit-dialog')?.open){byId('edit-dialog').close();return true;}
+    if(byId('schedule-dialog').open){byId('schedule-dialog').close();return true;}
+    if(activePage==='today')return false;
+    go('today');return true;
+  };
+  function go(page,top=false){
+    positions[activePage]=window.scrollY;
+    if(page===activePage)top=true;
+    activePage=page;
+    byId('notice').textContent='';
+
+    document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==page);
+    document.querySelectorAll('[data-page]').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+    if(page==='extras')weeklyWeights();if(page==='atlas')atlas();if(page==='history')historyList();window.scrollTo(0,top?0:positions[page]||0);
+  }
+  document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
+  byId('search').oninput=atlas;
+  byId('start-btn').onclick=()=>{if(store.selected!==store.next && !choose(store.next))return;refreshDefaultDates();go('session',true);};
+  function choose(index){if(!setDraft()||!save({...store,selected:index}))return false;display();return true;}
+  byId('programs').onclick=e=>{const b=e.target.closest('[data-plan]');if(b&&Number(b.dataset.plan)!==store.selected)choose(Number(b.dataset.plan));};
+  byId('rotation').onclick=e=>{
+    const plate=e.target.closest('[data-plate]');
+    if(!plate)return;
+    const index=Number(plate.dataset.plate);
+    if(index===store.selected||choose(index))go('session',true);
+  };
+  sessionDate.addEventListener('input',()=>{manualSessionDate=true;refreshDefaultDates();});
+  byId('use-today').onclick=()=>{manualSessionDate=false;refreshDefaultDates();setDraft();};
+  byId('session').addEventListener('input',setDraft);
+  const uid=()=>typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
+  byId('finish-btn').onclick=()=>{
+    const d=currentDraft(),i=store.selected;
+    if(byId('exercises').querySelector('input:invalid')){say('请检查重量和次数，次数应是正整数。');return;}
+    if(!validDate(d.date)){say('请填写有效训练日期。');return;}
+    for(const x of d.items){
+      const err=validateLiftItem(x);
+      if(err){say(err);return;}
+      if(x.sets.length)x.done=true;
+    }
+    if(!validSession(d)){say('请检查记录格式。');return;}
+    if(!d.items.some(x=>x.done||x.actual.trim()||x.rir==='pain')){say('请先勾选完成的动作，或填写实际记录。');return;}
+    const drafts=store.drafts.slice();drafts[i]=null;
+    const added={...d,id:uid(),type:'strength',plan:i};
+    const records=[...store.records,added];
+    const last=latestStrength(records), next=(last.plan+1)%plans.length;
+    if(save({...store,records,next,selected:next,drafts})){display();go('today',true);positions.session=0;say((last===added?'已保存':'已补录')+plans[i].name+'，下一次为'+plans[next].name+'。');}
+  };
+  for(const form of recordForms)form.elements.date.addEventListener('input',()=>manualFormDates.add(form));
+  for(const kind of ['cardio','body']){
+    byId(kind+'-form').onsubmit=e=>{
+      e.preventDefault();const f=e.target, data=new FormData(f), num=k=>data.get(k)===''?null:Number(data.get(k));
+      const record={id:uid(),date:manualFormDates.has(f)?data.get('date'):today(),type:kind,...(kind==='cardio'?{sport:data.get('sport'),minutes:num('minutes')}:{weight:num('weight'),waist:netWaist()})};
+      if(!validRecord(record)){say('请至少填写一项有效测量值。');return;}
+      if(save({...store,records:[...store.records,record]})){f.reset();if(kind==='body')previewWaist();manualFormDates.delete(f);refreshDefaultDates();renderMonth();historyList();say(kind==='body'&&record.waist!==null?'已保存净腰围 '+record.waist+' cm。':'已保存');}
+    };
+  }
+  byId('export-btn').onclick=()=>{
+    const json=JSON.stringify(store,null,2);
+    if(window.LianjiAndroid){window.LianjiAndroid.exportJson(json);return;}
+    const url=URL.createObjectURL(new Blob([json],{type:'application/json'}));
+    const a=document.createElement('a');a.href=url;a.download='练记备份-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  };
+  byId('import-btn').onclick=()=>window.LianjiAndroid?window.LianjiAndroid.importJson():byId('import-file').click();
+  byId('import-file').onchange=async e=>{
+    const file=e.target.files[0];e.target.value='';if(!file)return;
+    if(file.size>20000000){say('备份文件过大，本机数据已保留。');return;}
+    try{restoreBackup(await file.text());}catch{say('无法读取备份，本机数据已保留。');}
+  };
+  function restoreBackup(json){
+    try{
+      if(typeof json!=='string'||json.length>20000000)throw Error();
+      const restored=JSON.parse(json);if(!valid(restored))throw Error();
+      if(!confirm('备份含 '+restored.records.length+' 条记录。恢复将替换本机记录与草稿，继续吗？'))return;
+      if(save(alignRotation(restored))){display();say('已恢复备份。');}
+    }catch{say('备份格式或内容无效，本机数据已保留。');}
+  }
+  if(window.LianjiAndroid)window.restoreLianjiBackup=restoreBackup;
+  if(window.LianjiAndroid?.checkForUpdate){
+    byId('android-update').hidden=false;
+    byId('android-update').onclick=()=>window.LianjiAndroid.checkForUpdate();
+  }
+  window.addEventListener('storage',e=>{if(e.key!==key&&e.key!==null)return;try{const raw=localStorage.getItem(key), newer=raw===null?empty():JSON.parse(raw);if(!valid(newer))throw Error();store=alignRotation(newer);lastSaved=raw;display();say('已同步其他窗口的更新。');}catch{say('存储发生异常，请导出备份。');}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshDefaultDates();renderMonth();renderHabits();}});
+  let displayedDay=today();
+  setInterval(()=>{const day=today();if(day!==displayedDay){displayedDay=day;refreshDefaultDates();renderMonth();renderHabits();}},30000);
+  display();
+})();
+</script><script>(async()=>{
+ const el=document.getElementById('offline-status');
+ if(!('serviceWorker' in navigator)){el.textContent='在线版';return}
+ try{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;el.textContent='已可离线使用'}catch{el.textContent='在线版 · 离线缓存未就绪'}
+})();</script></body></html>
