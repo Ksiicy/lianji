@@ -1,4 +1,4 @@
-const CACHE='lianji-app-7f4173c4da8b';
+const CACHE='lianji-app-bc1407d97198';
 const page=new URL('./',self.location.href).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(CACHE);

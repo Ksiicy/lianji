@@ -1,5 +1,5 @@
-12
-bGZgdQBFrkWlH/+w16D+Ymg/49FAMX81B+piB25CoBiAjcSKCdpNl/mM+VDuKvMTDgqBxNlO8pDNaoTChUdIZ3BahHZx4+yQJ2FhYstsyHqCzjZoAVqNeTOeaDHyyRH6wSFYMfU+XyxPYymFUJnMEzA98FfJ/s8BU/mG2IcFvR8z8/OIHd7kmYq1LtTE4bseNl9rEan9o7UV15DjLU/Z8C/duOkK3WTAaa224PTKjHeCkDkDegDllpaEgVShRd5JzITkd77aQdUEoWAtULyv0wlrwuci1Yk2JxYl3pcm71pZFPzS+t/anlieX9xBtXCqd+UhOPl3IzkO/40WrEeBAw==
+13
+B1mkoFLufrZh5WTVpwyFFmBUzORN0NfceRZxYS9VOCooJjkxYQRxyDYZrITFpG/JPte4JCaXWFRYOXuCBN8+ZM0A83eYmH4FCt26PMzPvRwCQwE8IWA08Q7dXBK3JlUwBy4lo7StBa9NWfcH42/ETX9JcX0SXMxlDjybwNhnzkWIsp65qyhWuEoij8EoNSlKLY5dftNh+io4vo5HKULNV2+IP3FR89MefTqmDHuzlCElph2ytPiJPDHcmtOuGBixMFvbgmrsV9y/SYk7UYq+xUY02q9/EH1JgLsFsjJ7b/ambsGxyAiaMvP11eaVnlE0Q1BEYyPPNvxbGKPvlsTf0w==
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1c2021"><meta name="application-name" content="练记"><meta name="referrer" content="no-referrer"><title>练记 · 训练手帐</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><style>/* 1.7 • Botanical Athletic Journal — explicit high-contrast palette in light & dark */
 :root{
  color-scheme:only light;
@@ -91,17 +91,15 @@ nav [aria-current]{background:var(--hint);color:var(--accent);font-weight:700}
 #water-minus{width:44px;padding:0;background:var(--soft);color:var(--ink);font-size:1.15rem}
 .habit-water-btns button:disabled{background:var(--soft);color:var(--muted);cursor:default}
 #water-plus{background:var(--hint);color:var(--accent)}
-.habit-dots{display:flex;gap:3px;position:absolute;bottom:3px;left:50%;transform:translateX(-50%)}
-.habit-dots i,.habit-legend i{display:inline-block;width:5px;height:5px;border-radius:50%;flex:none}
-.dot-c{background:#e0a800}
-.dot-w{background:#2d82d9}
-.is-trained .dot-c{background:var(--lime)}
-.is-trained .dot-w{background:#93d0ff}
-:root[data-theme=dark] .dot-c{background:#ffd257}
-:root[data-theme=dark] .dot-w{background:#7cbdff}
-.habit-legend{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin-top:8px;font-size:.82rem;color:var(--muted)}
+.habit-dots{display:flex;align-items:center;justify-content:center;gap:3px;min-height:16px;margin-top:3px}
+.habit-dots i,.habit-legend i{display:inline-grid;place-items:center;font-style:normal;font-weight:800;font-size:10px;line-height:1;width:16px;height:16px;border-radius:5px;flex:none;letter-spacing:0}
+.dot-c{background:#f5b82e;color:#231800;box-shadow:0 1px 2px #00000026}
+.dot-w{background:#1d6fd6;color:#ffffff;box-shadow:0 1px 2px #00000026}
+.is-trained .dot-c,.is-trained .dot-w{box-shadow:0 0 0 1px #ffffff59}
+.day-cardio .dot-c{box-shadow:0 0 0 1px #72490b33}
+.habit-legend{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin-top:10px;font-size:.84rem;color:var(--muted);font-weight:600}
 .habit-legend span{display:inline-flex;align-items:center;gap:5px}
-.habit-legend i{width:7px;height:7px}
+.habit-legend i{width:18px;height:18px;font-size:11px;border-radius:5px}
 .schedule-habit{margin:10px 0 0;padding:8px 12px;border-radius:12px;background:var(--hint);color:var(--accent);font-size:.9rem;font-weight:600}
 .schedule-habit:empty{display:none}
 
@@ -113,7 +111,7 @@ nav [aria-current]{background:var(--hint);color:var(--accent);font-weight:700}
 #this-month{margin-left:auto}
 .month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1.1vw,8px);text-align:center}
 .month-grid>span{color:var(--muted);padding:4px 0 8px;font-size:.88rem;font-weight:600}
-.month-day{display:grid;justify-items:center;align-content:center;padding:5px 0 10px;position:relative;min-height:60px;border:1px solid var(--line);background:var(--surface);border-radius:14px;line-height:1.32;box-shadow:0 1px 2px #00000006}
+.month-day{display:grid;justify-items:center;align-content:start;padding:7px 0 6px;position:relative;min-height:66px;border:1px solid var(--line);background:var(--surface);border-radius:14px;line-height:1.28;box-shadow:0 1px 2px #00000006}
 .month-day strong{font-size:1.02rem;font-weight:700}.month-day small{font-weight:500;font-size:.8rem}
 .day-rest{color:var(--muted);background:transparent;border:1px dashed var(--line);box-shadow:none}
 .day-cardio{background:var(--sand);color:var(--gold);border-color:transparent}
@@ -388,7 +386,7 @@ footer{margin-top:22px;padding-bottom:4px}
         <div class="month-controls"><button id="prev-month" aria-label="上个月">‹</button><strong id="month-caption" aria-live="polite"></strong><button id="next-month" aria-label="下个月">›</button><button id="this-month">本月</button></div>
         <div class="month-grid" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
         <div id="month-days" class="month-grid" role="group" aria-labelledby="month-caption"></div>
-        <div class="habit-legend" aria-hidden="true"><span><i class="dot-c"></i>肌酸</span><span><i class="dot-w"></i>饮水达标</span></div>
+        <div class="habit-legend" aria-hidden="true"><span><i class="dot-c">肌</i>肌酸已打卡</span><span><i class="dot-w">水</i>饮水达标</span></div>
         <div id="stats"></div>
 
         <dialog id="schedule-dialog" class="panel" aria-labelledby="schedule-heading">
@@ -1044,7 +1042,7 @@ const poseGuide = (() => {
       const h=store.habits?.[day];
       const hGoal=isTrainingDay(day)?3100:2600;
       const cDone=Boolean(h?.c), wDone=Boolean(h?.w&&h.w>=hGoal);
-      const dots=(cDone||wDone)?`<span class="habit-dots" aria-hidden="true">${cDone?'<i class="dot-c"></i>':''}${wDone?'<i class="dot-w"></i>':''}</span>`:'';
+      const dots=(cDone||wDone)?`<span class="habit-dots" aria-hidden="true">${cDone?'<i class="dot-c">肌</i>':''}${wDone?'<i class="dot-w">水</i>':''}</span>`:'';
       const hLabel=(cDone?'，肌酸已打卡':'')+(h?.w?'，饮水'+(h.w/1000).toFixed(1)+'升':'');
       const label=`${month+1}月${i+1}日，周${weekdays[weekday(date)]}，计划${kinds[kind]}${trained?'，已完成'+actual:unlogged?'，未记录训练':''}${edited?'，已单独调整':''}${hLabel}`;
       const status=trained?' is-trained':unlogged?' is-unlogged':'';
